@@ -229,4 +229,8 @@ Examples of roles: user research and design thinking, hardware setup, YOLO and R
 
 ## Credits and licence
 
+<<<<<<< HEAD
 Course project for AIoT product development. Authors: Group 5 (see Course information). Uses Ultralytics YOLO, PyTorch/torchvision, OpenCV, FastAPI and Google Gemini. No licence file has been added yet.
+=======
+Course project for AIoT product development. Author: <Group 5 (see Course information)>. Uses Ultralytics YOLO, PyTorch/torchvision, OpenCV, FastAPI and Google Gemini. No licence file has been added yet.
+>>>>>>> b8f0548539335d217e0fcb7b7e4e08fcc93ede97
