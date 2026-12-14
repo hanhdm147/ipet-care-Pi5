@@ -215,7 +215,12 @@ The team worked in two sub-teams that met every week, shared progress on GitHub 
 
 **What we learned**
 
-- WRITE_HERE: e.g. how to run AI models fast enough on an edge device, how to design for a real user problem, how to work as a team with GitHub.
+- **Edge AI needs trade-offs.** A Raspberry Pi 5 has no GPU, so we learned to choose small models (YOLO11n, MobileNetV3-Small), run detection every 2 frames and use a lower resolution to keep the live view smooth.
+- **AI is only one part of an AIoT product.** The camera, the AI models, the database, the web app and the alarm must all work together. Most of our problems were in connecting these parts, not in the models themselves.
+- **Edge and cloud AI work well together.** Detection and Re-ID run on the Pi for speed and privacy, and only short scenes go to Gemini to pick highlights.
+- **Start from the user's problem.** Design thinking helped us focus on what owners really worry about (dangerous places, litter-box habits) and design a simple mobile-first app around it.
+- **Test early with real conditions.** Lighting, camera angle and cats that look alike changed the results a lot, so we added DEMO_MODE, video input and threshold settings to test faster.
+- **Teamwork with GitHub.** Splitting the work into a Pi/AI team and an app/UX team, and sharing code on GitHub, helped five people work in parallel and combine everything for the demo.
 
 ## Known limitations
 
