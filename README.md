@@ -146,4 +146,4 @@ None are stored in the repository. `yolo11n.pt` (YOLO) and the MobileNetV3-Small
 
 ## Credits and licence
 
-Course project for AIoT product development. Author: <add your name>. Uses Ultralytics YOLO, PyTorch/torchvision, OpenCV, FastAPI and Google Gemini. No licence file has been added yet.
+Course project for AIoT product development. Author: <Group 5 (see Course information)>. Uses Ultralytics YOLO, PyTorch/torchvision, OpenCV, FastAPI and Google Gemini. No licence file has been added yet.
