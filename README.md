@@ -73,25 +73,46 @@ Open http://localhost:8000. The live camera, Re-ID and zone alarms need the Pi c
 
 ## Run on Raspberry Pi 5
 
-Target: Raspberry Pi 5 with Raspberry Pi OS (Bookworm, 64-bit) and Camera Module 3.
+You need: Raspberry Pi 5 with Raspberry Pi OS (Bookworm, 64-bit), Camera Module 3, internet, and a Gemini API key (free at https://aistudio.google.com/apikey).
 
+**Step 1. Connect the camera.** Turn off the Pi, connect Camera Module 3 to the CAM port, then turn the Pi on. Check it with:
 ```bash
-git clone https://github.com/<user>/<repo>.git ipet-care
+rpicam-hello --list-cameras
+```
+
+**Step 2. Download the code.**
+```bash
+git clone https://github.com/hanhdm147/ipet-care-Pi5.git ipet-care
 cd ipet-care
+```
+
+**Step 3. Install everything.** The script installs ffmpeg, picamera2 and the Python packages, creates `venv` and copies `.env.example` to `.env`. It takes about 10–20 minutes.
+```bash
 chmod +x scripts/setup_pi5.sh
-./scripts/setup_pi5.sh          # apt: ffmpeg python3-venv python3-picamera2 libopenblas-dev; venv; pip; creates .env
-nano .env                       # set GEMINI_API_KEY, keep VIDEO_SOURCE=picamera
+./scripts/setup_pi5.sh
+```
+
+**Step 4. Add your Gemini key.** Open `.env`, replace `YOUR_GEMINI_API_KEY_HERE` with your key, keep `VIDEO_SOURCE=picamera`, then save (Ctrl+O, Enter, Ctrl+X).
+```bash
+nano .env
+```
+
+**Step 5. Test (optional).**
+```bash
 source venv/bin/activate
-python scripts/test_camera.py   # optional: saves test_snapshot.jpg
-python scripts/test_gemini.py   # optional: checks the Gemini key
+python scripts/test_camera.py   # saves test_snapshot.jpg
+python scripts/test_gemini.py   # checks the Gemini key
+```
+
+**Step 6. Start the app.** The first run downloads the YOLO and MobileNetV3 models.
+```bash
+source venv/bin/activate
 python main.py
 ```
 
-The virtual environment must be created with `--system-site-packages` (the setup script does this) so that the apt package `python3-picamera2` is visible.
+**Step 7. Open the app.** Find the Pi's IP with `hostname -I`. On a phone or laptop on the same Wi-Fi, open `http://<pi-ip>:8000`. Tap "Alarm sound" once so the browser can play the alarm.
 
-From a phone or laptop on the same Wi-Fi, open `http://<pi-ip>:8000` (find the IP with `hostname -I`). Tap "Alarm sound" once so the browser allows the siren.
-
-Autostart: no systemd service file is included yet.
+Notes: the setup script creates the virtual environment with `--system-site-packages` so `python3-picamera2` works. No autostart service is included yet.
 
 ## Configuration (`.env`)
 
