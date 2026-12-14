@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iPET CARE App</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="iPET CARE">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* tokens */
+:root{color-scheme:light;
+--rez-bg:#F4F6F5;--rez-card:#FFFFFF;
+--rez-card-shadow:0 10px 30px rgba(11,19,15,.04);
+--rez-card-layer:0 1px 2px rgba(11,19,15,.05),0 8px 24px rgba(11,19,15,.04);
+--rez-heading:#0B130F;--rez-text:#0B130F;--rez-caption:#4F6359;
+--rez-border:#7D8C85;--rez-border-soft:#E4ECE8;--rez-surface-subtle:#F8FAF9;
+--rez-primary:#072F1F;--rez-focus:#072F1F;--rez-focus-glow:0 0 0 3px rgba(7,47,31,.16);
+--rez-pill-bg:#E6F4EE;--rez-pill-text:#072F1F;
+--rez-accent:#854D0E;--rez-accent-soft:#FEF3C7;--rez-warn-rail:#D97706;
+
+--rez-lime:#B4F105;--rez-lime-soft:rgba(180,241,5,.15);--rez-on-lime:#051C12;--rez-row-hover:rgba(180,241,5,.06);
+--rez-sidebar-bg:#051C12;--rez-sidebar-2:#1A3E30;--rez-sidebar-text:#D1DFD8;
+--rez-feature-bg:#072F1F;--rez-feature-text:#FFFFFF;--rez-feature-muted:#C9D8D0;--rez-feature-border:#072F1F;
+--rez-btn-primary-bg:#072F1F;--rez-btn-primary-text:#FFFFFF;--rez-btn-primary-hover:#051C12;
+--rez-btn-secondary-bg:#F8FAF9;--rez-btn-secondary-hover:#EEF2F0;
+--rez-btn-disabled-bg:#E4ECE8;--rez-btn-disabled-text:#4F6359;--rez-btn-disabled-border:#CBD5D0;
+--rez-btn-danger-bg:#B91C1C;--rez-btn-danger-hover:#991B1B;--rez-btn-danger-text:#FFFFFF;
+--rez-btn-danger-outline-text:#991B1B;--rez-btn-danger-outline-bg:#FEF2F2;--rez-btn-danger-outline-border:#B91C1C;
+--rez-btn-bevel:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(5,28,18,.16);
+--rez-btn-active:inset 0 2px 4px rgba(5,28,18,.22);
+--rez-notice-info-bg:#E6F4EE;--rez-notice-info-border:#4E7A68;
+--rez-notice-warn-bg:#FEF3C7;--rez-notice-warn-border:#D97706;
+--rez-notice-ok-border:#16A34A;
+--rez-prog-track:#E4ECE8;--rez-prog-fill:#072F1F;
+--rez-motion-fast:160ms;--rez-motion-base:200ms;--rez-motion-slow:260ms;--rez-motion-ease:cubic-bezier(.22,1,.36,1);
+--pill-edge:rgba(7,47,31,.28);--dot-on:#B4F105;--scrim:rgba(5,20,14,.5);--field-border:#7D8C85;
+--red:var(--rez-btn-danger-outline-text);--warnink:var(--rez-accent)}
+/* tokens */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--rez-bg:#081410;--rez-card:#0E2119;
+--rez-card-shadow:0 10px 30px rgba(0,0,0,.30);
+--rez-card-layer:0 1px 2px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.32);
+--rez-heading:#EDF3F0;--rez-text:#EDF3F0;--rez-caption:#9DB2A8;
+--rez-border:#537666;--rez-border-soft:#1F3A2E;--rez-surface-subtle:#12281F;
+--rez-primary:#15803D;--rez-focus:#B4F105;--rez-focus-glow:0 0 0 3px rgba(180,241,5,.22);
+--rez-pill-bg:#12352A;--rez-pill-text:#A7E8C9;
+--rez-accent:#FCD34D;--rez-accent-soft:#3A2F0B;--rez-warn-rail:#F59E0B;
+--rez-row-hover:rgba(180,241,5,.08);
+--rez-sidebar-bg:#05120C;--rez-sidebar-2:#152D23;
+--rez-feature-bg:#1A3E30;--rez-feature-border:#3B6B55;
+--rez-btn-primary-bg:#B4F105;--rez-btn-primary-text:#051C12;--rez-btn-primary-hover:#C1F824;
+--rez-btn-secondary-bg:#152D23;--rez-btn-secondary-hover:#1D3B2E;
+--rez-btn-disabled-bg:#1F3A2E;--rez-btn-disabled-text:#9DB2A8;--rez-btn-disabled-border:#2A4A3C;
+--rez-btn-danger-bg:#C81E1E;--rez-btn-danger-hover:#A61B1B;
+--rez-btn-danger-outline-text:#FCA5A5;--rez-btn-danger-outline-bg:#2E1414;--rez-btn-danger-outline-border:#F87171;
+--rez-btn-bevel:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,0,0,.35);
+--rez-btn-active:inset 0 2px 4px rgba(0,0,0,.35);
+--rez-notice-info-bg:#12352A;--rez-notice-info-border:#4D8A73;
+--rez-notice-warn-bg:#3A2F0B;--rez-notice-warn-border:#F59E0B;
+--rez-notice-ok-border:#4ADE80;
+--rez-prog-track:#1F3A2E;--rez-prog-fill:#B4F105;
+--pill-edge:rgba(167,232,201,.30);--dot-on:#051C12;--scrim:rgba(0,0,0,.6);--field-border:#6B8E7E}}
+/* tokens */
+:root[data-theme=dark]{color-scheme:dark;
+--rez-bg:#081410;--rez-card:#0E2119;
+--rez-card-shadow:0 10px 30px rgba(0,0,0,.30);
+--rez-card-layer:0 1px 2px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.32);
+--rez-heading:#EDF3F0;--rez-text:#EDF3F0;--rez-caption:#9DB2A8;
+--rez-border:#537666;--rez-border-soft:#1F3A2E;--rez-surface-subtle:#12281F;
+--rez-primary:#15803D;--rez-focus:#B4F105;--rez-focus-glow:0 0 0 3px rgba(180,241,5,.22);
+--rez-pill-bg:#12352A;--rez-pill-text:#A7E8C9;
+--rez-accent:#FCD34D;--rez-accent-soft:#3A2F0B;--rez-warn-rail:#F59E0B;
+--rez-row-hover:rgba(180,241,5,.08);
+--rez-sidebar-bg:#05120C;--rez-sidebar-2:#152D23;
+--rez-feature-bg:#1A3E30;--rez-feature-border:#3B6B55;
+--rez-btn-primary-bg:#B4F105;--rez-btn-primary-text:#051C12;--rez-btn-primary-hover:#C1F824;
+--rez-btn-secondary-bg:#152D23;--rez-btn-secondary-hover:#1D3B2E;
+--rez-btn-disabled-bg:#1F3A2E;--rez-btn-disabled-text:#9DB2A8;--rez-btn-disabled-border:#2A4A3C;
+--rez-btn-danger-bg:#C81E1E;--rez-btn-danger-hover:#A61B1B;
+--rez-btn-danger-outline-text:#FCA5A5;--rez-btn-danger-outline-bg:#2E1414;--rez-btn-danger-outline-border:#F87171;
+--rez-btn-bevel:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,0,0,.35);
+--rez-btn-active:inset 0 2px 4px rgba(0,0,0,.35);
+--rez-notice-info-bg:#12352A;--rez-notice-info-border:#4D8A73;
+--rez-notice-warn-bg:#3A2F0B;--rez-notice-warn-border:#F59E0B;
+--rez-notice-ok-border:#4ADE80;
+--rez-prog-track:#1F3A2E;--rez-prog-fill:#B4F105;
+--pill-edge:rgba(167,232,201,.30);--dot-on:#051C12;--scrim:rgba(0,0,0,.6);--field-border:#6B8E7E}
+:root[data-theme=light]{color-scheme:light}
+
+/* base */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--rez-bg);color:var(--rez-text);font-size:15.2px;line-height:1.55;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));overflow-x:clip}
+body,button,input,textarea,select{font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+.h,h1,h2,h3,h4,.clock b{font-family:"Oswald","Bahnschrift","Arial Narrow","Segoe UI",sans-serif;font-weight:600;letter-spacing:.005em;color:var(--rez-heading)}
+h2{font-size:1.95rem;line-height:1.2;margin:0}
+h3{font-size:1.2rem;line-height:1.3;margin:24px 0 10px}
+img{max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--rez-focus);outline-offset:2px;box-shadow:var(--rez-focus-glow)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--rez-focus);outline-offset:1px;box-shadow:var(--rez-focus-glow)}
+.muted{color:var(--rez-caption);font-size:.86rem;line-height:1.5}
+
+/* layout */
+.wrap{max-width:560px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top,0px);background:var(--rez-card);border-bottom:1px solid var(--rez-border-soft);border-radius:0 0 20px 20px;box-shadow:var(--rez-card-shadow)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.45rem;line-height:1.1;flex:1;white-space:nowrap}
+.logo i{width:34px;height:34px;border-radius:11px;font-style:normal;font-size:16px;flex:none}
+.clock{font-size:.78rem;color:var(--rez-caption);text-align:right;line-height:1.25}
+.clock b{font-size:1.1rem}
+.me{width:44px;height:44px;border-radius:50%;border:2px solid var(--rez-border-soft);padding:0;overflow:hidden;background:var(--rez-surface-subtle);flex:none}
+.me:focus-visible{border-color:var(--rez-lime)}
+.me img{width:100%;height:100%;object-fit:cover;display:block}
+main.wrap{padding-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--rez-sidebar-bg);border-top:1px solid var(--rez-sidebar-2);border-radius:20px 20px 0 0;box-shadow:0 -6px 20px rgba(5,28,18,.12)}
+nav .wrap{display:flex;justify-content:space-around;gap:2px;padding-top:6px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+nav .navbrand{display:none}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:56px;min-height:56px;padding:6px 4px 2px;font-size:.72rem;font-weight:600;line-height:1.2;color:var(--rez-sidebar-text);background:none;border:0;border-radius:12px;position:relative}
+nav button::before{content:"";position:absolute;top:-6px;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:transparent}
+nav button i{font-style:normal;font-size:17px;width:46px;height:28px;border-radius:999px}
+nav button.on{color:var(--rez-lime);font-weight:700}
+nav button.on::before{background:var(--rez-lime)}
+nav button.on i{background:var(--rez-lime);color:var(--rez-on-lime)}
+nav button:focus-visible{outline-color:var(--rez-lime);box-shadow:none}
+nav .badge{position:absolute;top:2px;right:2px;min-width:19px;height:19px;border-radius:999px;background:var(--rez-warn-rail);color:var(--rez-on-lime);font-size:.68rem;font-weight:700;line-height:1;padding:0 5px;box-shadow:0 0 0 2px var(--rez-sidebar-bg)}
+
+/* components */
+.clock b,.status .big,.it span,.rec,.rpticks,.ev em,nav .badge{font-variant-numeric:tabular-nums}
+.logo i,.banner i,nav button i,nav .navbrand i,.status .tick,.it .ic,.al .ic,.hrec .ri,nav .badge,.ph,.av{display:flex;align-items:center;justify-content:center;flex:none;font-style:normal}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phead{padding:14px 16px;margin:4px 0 12px}
+.phead .row{flex-wrap:wrap;row-gap:8px}
+.phead .muted{margin-top:4px;max-width:72ch}
+.phead,.card,.post,.pass,#logbox,#rpbody,.it,.al,.hrec,.up,.status,.fig,.banner{background:var(--rez-card);border:1px solid var(--rez-border-soft);border-radius:20px;box-shadow:var(--rez-card-shadow)}
+.card,.post,.pass,#logbox{padding:16px;margin-bottom:12px}
+.it,.al,.hrec,.up{border-radius:14px;margin-bottom:8px}
+.compose{background:var(--rez-surface-subtle);border:1px solid var(--rez-border-soft);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.al.imp,.hrec.due{background:var(--rez-notice-warn-bg);border-color:var(--rez-notice-warn-border);box-shadow:inset 4px 0 var(--rez-warn-rail)}
+.btn,.sm,.pill,.chip,.seg3 button,.attn,.up,.pet,nav button,nav button i,.status{transition:background-color var(--rez-motion-fast) var(--rez-motion-ease),color var(--rez-motion-fast) var(--rez-motion-ease)}
+.btn,.sm{border:1px solid var(--field-border);background:var(--rez-btn-secondary-bg);color:var(--rez-text);font-weight:600;line-height:1.3}
+.btn{display:block;width:100%;min-height:46px;padding:11px 12px;border-radius:12px;font-size:.95rem}
+.btn.dark,.sm.on,.chip.on,.seg3 button.on,.logo i,.banner i,.toast{background:var(--rez-btn-primary-bg);border-color:var(--rez-btn-primary-bg);color:var(--rez-btn-primary-text)}
+.btn.dark,.seg3 button.on,.logo i{font-weight:700;box-shadow:var(--rez-btn-bevel)}
+.btn.red,.sm.red{background:var(--rez-btn-danger-bg);border-color:var(--rez-btn-danger-bg);color:var(--rez-btn-danger-text);font-weight:700}
+.btn:disabled,.btn.dark:disabled{background:var(--rez-btn-disabled-bg);border-color:var(--rez-btn-disabled-border);color:var(--rez-btn-disabled-text);box-shadow:none;cursor:default}
+.btn:active:not(:disabled),.sm:active,.pill:active,.chip:active{box-shadow:var(--rez-btn-active)}
+.sm{min-height:36px;padding:6px 12px;border-radius:10px;font-size:.88rem}
+@media (hover:hover){
+.btn:hover:not(:disabled),.sm:hover{background:var(--rez-btn-secondary-hover);border-color:var(--rez-focus)}
+.btn.dark:hover:not(:disabled),.sm.on:hover,.chip.on:hover,.seg3 button.on:hover{background:var(--rez-btn-primary-hover);border-color:var(--rez-btn-primary-hover)}
+.btn.red:hover,.sm.red:hover{background:var(--rez-btn-danger-hover);border-color:var(--rez-btn-danger-hover)}
+.chip:hover,.up:hover,.pet:hover,.seg3 button:hover{background-color:var(--rez-row-hover)}
+.pill:hover{box-shadow:inset 0 0 0 2px var(--rez-focus)}
+nav button:hover{background:rgba(209,223,216,.06)}
+.me:hover{border-color:var(--rez-lime)}}
+.pill,.tag,.up .w,.thumbs span{background:var(--rez-pill-bg);color:var(--rez-pill-text);border-radius:999px;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--pill-edge)}
+.pill.o,.tag.warn{background:var(--rez-accent-soft);color:var(--rez-accent);box-shadow:inset 0 0 0 1px var(--rez-warn-rail);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border:0;font-size:.85rem;font-weight:700}
+.tag{font-style:normal;display:inline-block;font-size:.74rem;line-height:1.5;padding:2px 10px;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding:2px 2px 4px}
+.chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 14px 5px 6px;border-radius:999px;border:1px solid var(--field-border);background:var(--rez-card);color:var(--rez-text);font-size:.88rem;font-weight:600;white-space:nowrap;flex:none}
+.chip.t{padding:8px 16px}
+.chip.on{font-weight:700}
+.chip.t.on::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot-on);flex:none}
+.av{width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--rez-surface-subtle);font-size:16px}
+.seg3{display:flex;gap:2px;padding:3px;border:1px solid var(--rez-border-soft);border-radius:999px;background:var(--rez-surface-subtle);flex:none}
+.seg3 button{flex:1 1 auto;border:0;border-radius:999px;background:transparent;color:var(--rez-text);font-size:.85rem;font-weight:600;line-height:1.2;padding:6px 12px;min-height:40px}
+label.f{display:block;font-size:.85rem;font-weight:600;color:var(--rez-heading);margin:12px 0 5px}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--field-border);font-size:16px;line-height:1.4;background:var(--rez-card);color:var(--rez-text)}
+input::placeholder,textarea::placeholder{color:var(--rez-caption);opacity:1}
+input[type=file]{padding:8px;background:var(--rez-surface-subtle)}
+textarea{min-height:90px;resize:vertical}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.bar{height:8px;background:var(--rez-prog-track);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--rez-prog-fill);border-radius:999px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 16px;font-size:.9rem;margin:0}
+.kv dt,.kv dd{padding:8px 0;border-bottom:1px solid var(--rez-border-soft)}
+.kv dt:last-of-type,.kv dd:last-of-type{border-bottom:0}
+.kv dt{color:var(--rez-caption)}.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rez-notice-ok-border);margin-right:6px;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
+.demo{font-size:.86rem;color:var(--rez-text);background:var(--rez-notice-info-bg);border:1px solid var(--rez-notice-info-border);box-shadow:inset 4px 0 var(--rez-notice-info-border);border-radius:14px;padding:9px 12px 9px 16px;margin:0 0 12px}
+details summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;list-style-position:inside}
+
+/* screen: Today */
+.status{position:relative;overflow:hidden;background:var(--rez-feature-bg);color:var(--rez-feature-text);border-color:var(--rez-feature-border);padding:16px 18px}
+.status::after,.pass .top::after{content:"";position:absolute;right:-18px;bottom:-18px;width:64px;height:64px;border-radius:14px;background:var(--rez-lime-soft);transform:rotate(18deg);pointer-events:none}
+.status small{color:var(--rez-feature-muted);font-size:.8rem;font-weight:600}
+.status .big{font-size:2rem;margin:4px 0 2px;line-height:1.15;padding-right:44px;color:inherit}
+#stsub{font-size:.9rem;color:var(--rez-feature-muted)}
+.status .tick{position:absolute;right:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--rez-lime);color:var(--rez-on-lime);font-weight:800}
+.status.o{background:var(--rez-accent-soft);color:var(--rez-accent);border-color:var(--rez-warn-rail);box-shadow:inset 4px 0 var(--rez-warn-rail),var(--rez-card-shadow)}
+.status.o::after{background:rgba(217,119,6,.12)}
+.status.o small,.status.o #stsub{color:var(--rez-accent)}
+.status.o .tick{background:var(--rez-warn-rail);color:var(--rez-on-lime)}
+.attn{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;margin-bottom:12px;padding:10px 14px 10px 16px;border-radius:14px;border:1px solid var(--rez-notice-warn-border);background:var(--rez-notice-warn-bg);color:var(--rez-accent);box-shadow:inset 4px 0 var(--rez-warn-rail);font-size:.9rem;font-weight:600;text-align:left}
+.it{padding:10px 12px;display:flex;align-items:center;gap:10px}
+.it .ic,.al .ic,.hrec .ri{width:38px;height:38px;border-radius:12px;background:var(--rez-surface-subtle);border:1px solid var(--rez-border-soft);font-size:17px;line-height:1;flex:none}
+.it b{flex:1;font-size:.95rem;font-weight:600}.it span{font-size:.88rem;white-space:nowrap;color:var(--rez-caption)}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.clips .clipb{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;border:1px solid var(--rez-border-soft);border-radius:12px;overflow:hidden;background:#000}
+.clips img{width:100%;height:100%;object-fit:cover;display:block}
+.clips span{position:absolute;left:0;right:0;bottom:0;background:rgba(5,20,14,.72);color:#fff;font-size:.7rem;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up{display:flex;gap:10px;align-items:center;width:100%;min-height:56px;padding:10px 12px;color:var(--rez-text);text-align:left}
+.up .t{flex:1;line-height:1.35}.up .w{font-size:.8rem;font-weight:700;padding:2px 10px}
+.up .w.late{background:var(--rez-btn-danger-outline-bg);color:var(--rez-btn-danger-outline-text);box-shadow:inset 0 0 0 1px var(--rez-btn-danger-outline-border)}
+
+/* screen: Pets */
+.pet{display:flex;gap:12px;align-items:center;margin:-6px;padding:6px;width:calc(100% + 12px);background:none;border:0;border-radius:14px;color:inherit;text-align:left}
+.pet>span:last-child{font-size:1.4rem;color:var(--rez-caption)}
+.ph{width:64px;height:64px;border-radius:16px;object-fit:cover;background:var(--rez-surface-subtle);border:1px solid var(--rez-border-soft);font-size:30px;flex:none}
+.pet .nm{font-size:1.35rem;line-height:1.2}
+
+/* screen: Live */
+.fig{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.rec{position:absolute;left:10px;bottom:10px;background:rgba(5,28,18,.8);color:#fff;font-size:.76rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.rec.rp{background:#B91C1C;font-weight:700}
+#rpbody{padding:4px 14px 12px;margin-top:12px}
+.rpbar{position:relative;padding-top:14px}
+.rpbar input{width:100%;min-height:28px;height:28px;padding:0;border:0;background:none;accent-color:var(--rez-primary)}
+#rpmarks{position:absolute;left:8px;right:8px;top:0;height:14px}
+#rpmarks button{position:absolute;top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--rez-card);padding:0}
+#rpmarks button::after{content:"";position:absolute;left:-9px;top:-9px;right:-9px;bottom:-9px}
+.rpticks{display:flex;justify-content:space-between;font-size:.76rem;color:var(--rez-caption);padding:0 2px}
+.rpctl{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.rpctl input[type=time]{width:auto;flex:1 1 120px;padding:7px 10px;font-size:15px}
+.rpctl .sm{min-width:44px;min-height:44px}
+
+/* screen: Forum */
+.ph2{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.ph2 img,.ph2 .av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;background:var(--rez-surface-subtle)}
+.ph2 .who{flex:1;line-height:1.3}.ph2 .who b{font-size:.95rem}
+.ptext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
+.media{display:grid;gap:6px;margin-top:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.media.one{grid-template-columns:1fr}
+.media img,.media video{width:100%;border-radius:12px;background:#000;display:block;max-height:420px;object-fit:cover}
+.pact{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pact .sm.liked{background:var(--rez-btn-danger-outline-bg);color:var(--rez-btn-danger-outline-text);border-color:var(--rez-btn-danger-outline-border)}
+.reply{border-top:1px solid var(--rez-border-soft);padding:8px 0;display:flex;gap:8px;font-size:.9rem}
+.reply img{width:28px;height:28px;border-radius:50%;flex:none}
+.reply .ptext{font-size:.9rem}
+.rform input{min-height:40px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.thumbs span{font-size:.76rem;font-weight:600;padding:3px 10px}
+
+/* screen: Alerts */
+.ev{border-bottom:1px solid var(--rez-border-soft);padding:10px 2px;display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+.ev:last-child{border-bottom:0}
+.ev em{font-style:normal;color:var(--rez-caption);min-width:46px}.ev .t{flex:1}
+.al{padding:12px;display:flex;gap:10px;align-items:flex-start}
+.al .t{flex:1}.al b{display:block;font-size:.95rem}.al .muted{margin-top:2px}
+.al .new{width:9px;height:9px;border-radius:50%;background:var(--rez-warn-rail);flex:none;margin-top:6px}
+#logbox{padding:4px 16px}
+.fb{display:flex;gap:6px;margin-top:8px}
+
+/* screen: Account */
+.acct{display:flex;gap:14px;align-items:center}
+.acct img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--rez-border-soft)}
+.acct .nm{font-size:1.5rem;line-height:1.15}
+#ownerform{padding-top:4px}
+
+/* sheet, passport, toast, banner */
+.sheet{position:fixed;inset:0;z-index:15;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--rez-card);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;border:1px solid var(--rez-border-soft);border-bottom:0;box-shadow:var(--rez-card-layer);padding:14px max(18px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet>div::before{content:"";display:block;width:40px;height:4px;border-radius:999px;background:var(--rez-border);margin:-4px auto 6px;opacity:.6}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-14px;background:var(--rez-card);padding:6px 0 10px;z-index:1;border-bottom:1px solid var(--rez-border-soft);margin-bottom:10px}
+.shead .sm{min-width:44px;min-height:44px;border-radius:999px}
+.pass{padding:0;overflow:hidden}
+.pass .top{background:var(--rez-feature-bg);color:var(--rez-feature-muted);padding:16px;display:flex;gap:14px;align-items:center;position:relative;overflow:hidden}
+.pass .top .ph{width:84px;height:84px;border:3px solid var(--rez-lime);border-radius:18px}
+.pass .top .nm{font-size:1.9rem;line-height:1.1;color:var(--rez-feature-text)}
+.pass .kv{padding:14px}
+.hrec{display:flex;gap:10px;align-items:flex-start;padding:11px 12px}
+.hrec .t{flex:1}.hrec b{font-size:.95rem}
+.nt{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rez-border-soft);padding:10px 0;font-size:.9rem;flex-wrap:wrap}
+.nt span{flex:1 1 180px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;max-width:calc(100% - 32px);padding:11px 18px;border-radius:12px;font-size:.9rem;font-weight:600;text-align:center;box-shadow:var(--rez-card-layer);opacity:0;pointer-events:none;transition:opacity var(--rez-motion-base) var(--rez-motion-ease)}
+.toast.on{opacity:1}
+.banner{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));z-index:30;width:min(520px,calc(100% - 20px));transform:translate(-50%,-140%);transition:transform var(--rez-motion-slow) var(--rez-motion-ease);display:flex;gap:12px;align-items:flex-start;padding:12px 14px;color:var(--rez-text);box-shadow:var(--rez-card-layer),0 12px 32px rgba(5,28,18,.16);text-align:left}
+.banner.on{transform:translate(-50%,0)}
+.banner i{width:38px;height:38px;border-radius:12px;font-style:normal;flex:none}
+.banner .bt{flex:1}.banner small{color:var(--rez-caption);font-size:.76rem}.banner b{display:block;font-size:.95rem}
+
+/* responsive */
+@media (max-width:359px){h2{font-size:1.6rem}.logo{font-size:1.25rem}.clips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-height:520px) and (orientation:landscape){header .wrap{padding-block:6px}nav button{min-height:48px}nav button i{height:24px}body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}.toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+@media (min-width:900px){
+body{padding-left:260px;padding-bottom:32px}
+.wrap{max-width:680px}
+header .logo{visibility:hidden}
+nav{top:0;right:auto;width:260px;border-top:0;border-radius:0;box-shadow:none;border-right:1px solid var(--rez-sidebar-2);overflow-y:auto}
+nav .wrap{display:flex;flex-direction:column;justify-content:flex-start;gap:4px;max-width:none;padding:16px 14px}
+nav .navbrand{display:flex;align-items:center;gap:10px;color:#fff;font-size:1.45rem;padding:4px 8px 18px;margin-bottom:8px;border-bottom:1px solid var(--rez-sidebar-2)}
+nav .navbrand i{width:34px;height:34px;border-radius:11px;background:var(--rez-lime);color:var(--rez-on-lime);font-style:normal;font-size:16px}
+nav button{flex-direction:row;justify-content:flex-start;gap:10px;min-height:44px;padding:0 10px;font-size:.88rem;border-radius:6px;text-align:left}
+nav button::before{display:none}
+nav button i{width:28px;height:28px;border-radius:8px;font-size:15px}
+nav button.on{background:rgba(180,241,5,.06);box-shadow:inset 3px 0 var(--rez-lime)}
+nav button.on i{background:var(--rez-lime-soft);color:var(--rez-lime)}
+nav .badge{position:static;margin-left:auto;box-shadow:none}
+.toast{left:calc(50% + 130px);bottom:28px}
+.banner{left:calc(50% + 130px)}
+.sheet{align-items:center}
+.sheet>div{border-radius:20px;border-bottom:1px solid var(--rez-border-soft);max-height:86vh;padding-bottom:24px}
+.sheet>div::before{display:none}}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- Pi 5 live build: aliases for variable names used by inline styles in the script ---- */
+:root{--bg:var(--rez-bg);--ink:var(--rez-text);--muted:var(--rez-caption);--card:var(--rez-card);--soft:var(--rez-surface-subtle);--chipbg:var(--rez-card);--edge:var(--field-border);--line:var(--rez-border-soft);--green:var(--rez-primary);--orange:var(--rez-warn-rail);--warnbg:var(--rez-notice-warn-bg);--solid:var(--rez-btn-primary-bg);--onsolid:var(--rez-btn-primary-text);--blue:#1D4ED8}
+
+/* ---- Pi 5 live build: parts that only exist in the Raspberry Pi version ---- */
+.demo{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.demo .pill{min-height:36px;padding:6px 12px}
+.pill.g{background:var(--rez-pill-bg);color:var(--rez-pill-text);box-shadow:inset 0 0 0 1px var(--rez-notice-ok-border)}
+.pill.r{background:var(--rez-btn-danger-outline-bg);color:var(--rez-btn-danger-outline-text);box-shadow:inset 0 0 0 1px var(--rez-btn-danger-outline-border)}
+.tag.danger{background:var(--rez-btn-danger-bg);color:var(--rez-btn-danger-text);box-shadow:none}
+.tag.litter{background:#1D4ED8;color:#fff;box-shadow:none}
+.status.r{background:var(--rez-btn-danger-outline-bg);color:var(--rez-btn-danger-outline-text);border-color:var(--rez-btn-danger-outline-border);box-shadow:inset 4px 0 var(--rez-btn-danger-bg),var(--rez-card-shadow)}
+.status.r::after{background:rgba(185,28,28,.10)}
+.status.r small,.status.r #stsub{color:var(--rez-btn-danger-outline-text)}
+.status.r .tick{background:var(--rez-btn-danger-bg);color:#fff}
+.fig img.stream{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;user-select:none}
+.fig canvas{cursor:crosshair;touch-action:none}
+.rec{pointer-events:none}
+.rec.live-dot{color:var(--rez-lime);font-weight:700}
+.vlog-card{background:var(--rez-card);border:1px solid var(--rez-border-soft);border-radius:20px;box-shadow:var(--rez-card-shadow);overflow:hidden;margin-bottom:12px}
+.vlog-card video{width:100%;background:#000;display:block;max-height:320px}
+.vlog-body{padding:14px 16px}
+.pet-thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pet-thumbs img{width:52px;height:52px;object-fit:cover;border-radius:12px;border:1px solid var(--rez-border-soft)}
+.dot.err{background:var(--rez-btn-danger-bg);box-shadow:0 0 0 3px rgba(185,28,28,.18)}
+.btn.orange{background:var(--rez-accent-soft);color:var(--rez-accent);border-color:var(--rez-warn-rail);font-weight:700}
+a.sm{color:var(--rez-text)}
+#alarmModal{display:none;position:fixed;inset:0;z-index:999;background:rgba(185,28,28,.94);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;animation:flashAlarm .65s infinite alternate}
+@keyframes flashAlarm{from{background:rgba(185,28,28,.94)}to{background:rgba(92,14,14,.97)}}
+.alarm-box{max-width:440px;width:100%;background:var(--rez-sidebar-bg);color:#fff;padding:26px 22px;border-radius:20px;border:1px solid var(--rez-sidebar-2);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.alarm-box h1{margin:0 0 10px;font-size:1.75rem;color:#FCA5A5}
+@media (prefers-reduced-motion:reduce){#alarmModal{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo h"><i>🐾</i>iPET CARE</div>
+    <div class="clock"><b id="clock">--:--</b><br><span id="tabname">Today</span></div>
+    <button class="me" id="mebtn" aria-label="My profile"><img id="meimg" alt=""></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="demo" id="statusBar">
+    <span id="piStatusText">Connecting to Raspberry Pi 5 camera…</span>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button class="pill" id="soundBtn" onclick="unlockAlarmAudio()">🔔 Alarm sound</button>
+      <button class="pill o" id="demoModeBtn" onclick="toggleDemoMode()">⚡ Demo</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: TODAY -->
+  <section id="today">
+    <div class="phead"><div class="row"><h2 class="h">Daily check-in</h2><button class="pill" id="alertpill" data-go="alerts">No new alerts</button></div></div>
+    <div id="attn"></div>
+    <div class="chips" id="petchips"></div>
+    <div class="status" id="status">
+      <small>Wellbeing & safety status</small>
+      <div class="big h" id="stbig">Waiting for pets…</div>
+      <div id="stsub" style="font-size:14px">Add your cat under Pets so the camera recognizes it by name.</div>
+      <div class="tick" id="sttick">✓</div>
+    </div>
+    <div class="row"><h3 class="h">Today's overview</h3><span class="muted">Live from Pi 5 camera</span></div>
+    <div id="habits"></div>
+    <div class="row"><h3 class="h">Latest cute moments</h3><button class="pill" data-go="live">All clips ›</button></div>
+    <div id="todayclips"></div>
+    <h3 class="h">Upcoming care</h3>
+    <div id="upcare"></div>
+  </section>
+
+  <!-- TAB 2: PETS -->
+  <section id="pets" hidden>
+    <div class="phead"><div class="row"><h2 class="h">My pets</h2><button class="pill o" data-act="addpet">+ Add a cat</button></div>
+    <div class="muted" id="petcount"></div></div>
+    <div id="petcards"></div>
+    <div class="muted" style="margin-top:6px">Tap a pet to open its passport, health records, reminders, or upload more AI recognition photos (3–5 clear photos recommended per cat).</div>
+  </section>
+
+  <!-- TAB 3: LIVE CAMERA + NO-GO / LITTER ZONE DRAWER + VLOG CLIPS -->
+  <section id="live" hidden>
+    <div class="phead"><div class="row">
+      <h2 class="h">Live view</h2>
+      <span class="muted" id="liveCatsTag"></span>
+    </div>
+    <div class="muted" id="liveSub">Raspberry Pi 5 + Camera Module 3 · Multi-Cat Re-ID</div></div>
+    <div class="fig">
+      <img class="stream" id="streamImg" src="/video_feed" alt="Live Camera Stream">
+      <canvas id="zoneCanvas"></canvas>
+      <div class="rec live-dot" id="livetag">● LIVE</div>
+    </div>
+
+    <h3 class="h">Draw safety & litter zones</h3>
+    <div class="card">
+      <div class="muted" style="margin-bottom:8px">
+        Tap or click at least <b>3 points</b> directly on the live camera above to outline a <b>No-Go Danger Zone</b> (window sill, high shelf) or <b>Litter Box</b>, then save.
+      </div>
+      <div class="g2">
+        <input id="zoneName" type="text" placeholder="Zone name (e.g. Window sill)">
+        <select id="zoneType" onchange="renderZoneDraft()">
+          <option value="danger">⛔ No-Go Danger Zone</option>
+          <option value="litter">🧺 Litter Box Area</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="sm" onclick="undoZonePoint()">↩ Undo point</button>
+        <button class="sm" onclick="clearZoneDraft()">✕ Clear</button>
+        <button class="sm on" style="margin-left:auto" onclick="saveZone()">💾 Save zone</button>
+      </div>
+      <div id="zoneList" style="margin-top:12px"></div>
+    </div>
+
+    <div class="row">
+      <h3 class="h">Cute Vlog Clips (10–15 s)</h3>
+      <span class="muted" id="geminiBadge"></span>
+    </div>
+    <div class="card">
+      <div class="muted" style="margin-bottom:10px">
+        Pi keeps a 14-second rolling buffer and asks Gemini Vision AI when your cat curls up, stretches, licks paws, or plays — then saves an H.264 MP4 clip here for vlogs.
+      </div>
+      <div class="g2">
+        <button class="btn dark" onclick="triggerHighlight(false)">✨ Analyze now (Gemini AI)</button>
+        <button class="btn" onclick="triggerHighlight(true)">🧪 Save test clip</button>
+      </div>
+      <div class="muted" id="hlMsg" style="margin-top:8px"></div>
+    </div>
+    <div id="vlogList"></div>
+  </section>
+
+  <!-- TAB 4: LOCAL FORUM -->
+  <section id="forum" hidden>
+    <div class="phead"><div class="row"><h2 class="h">Pet owners' forum</h2><button class="pill o" data-act="newpost">✎ New post</button></div>
+    <div class="muted">Share your cats' 10–15 s vlog clips, photos, and care tips locally on this iPET CARE hub.</div></div>
+    <input id="fsearch" type="search" placeholder="Search posts" style="margin-bottom:10px">
+    <div class="chips" id="fcats"></div>
+    <div id="feed"></div>
+  </section>
+
+  <!-- TAB 5: ALERTS & ACTIVITY LOG -->
+  <section id="alerts" hidden>
+    <div class="phead"><div class="row">
+      <h2 class="h">Alerts</h2>
+      <div style="display:flex;gap:6px">
+        <button class="pill" onclick="ackAllAlerts()">✓ Mark read</button>
+        <button class="pill" data-act="notif">⚙ Settings</button>
+      </div>
+    </div>
+    <div class="muted" id="alsum"></div></div>
+    <h3 class="h" style="margin-top:6px">Danger zone alarms</h3>
+    <div id="impl"></div>
+    <details id="logbox" open>
+      <summary>Zone & litter activity log (all visits)</summary>
+      <div id="events"></div>
+    </details>
+  </section>
+
+  <!-- TAB 6: ACCOUNT / HARDWARE STATUS -->
+  <section id="profile" hidden>
+    <div class="phead"><h2 class="h">My account</h2></div>
+    <div class="card acct">
+      <img id="pimg" alt="">
+      <div>
+        <div class="nm h" id="pname">Pet Owner</div>
+        <div class="muted">Connected to local Raspberry Pi 5 Hub</div>
+      </div>
+    </div>
+    <h3 class="h">Owner details</h3>
+    <form class="card" id="ownerform">
+      <label class="f" for="o_name">Display name</label><input id="o_name" maxlength="40" placeholder="e.g. Alvin">
+      <label class="f" for="o_city">City / country</label><input id="o_city" maxlength="60" placeholder="e.g. Zhongli, Taiwan">
+      <div class="g2">
+        <div><label class="f" for="o_ename">Emergency contact</label><input id="o_ename" maxlength="40" placeholder="Name"></div>
+        <div><label class="f" for="o_ephone">Phone</label><input id="o_ephone" maxlength="20" inputmode="tel" placeholder="Phone"></div>
+      </div>
+      <label class="f" for="o_vet">Usual vet clinic</label><input id="o_vet" maxlength="60" placeholder="Clinic name and phone">
+      <button class="btn dark" style="margin-top:12px" type="submit">Save owner details</button>
+      <div class="muted" id="osaved" style="margin-top:6px"></div>
+    </form>
+    <h3 class="h">My camera</h3>
+    <div class="card">
+      <dl class="kv">
+        <dt>Device</dt><dd>iPET Cam · Raspberry Pi 5</dd>
+        <dt>Video input</dt><dd id="camInputVal">—</dd>
+        <dt>Status</dt><dd id="camStatusVal"><span class="dot"></span>Connecting…</dd>
+        <dt>Alert mode</dt><dd id="camModeVal">—</dd>
+        <dt>Gemini VLM</dt><dd id="camGeminiVal">—</dd>
+        <dt>Address</dt><dd id="camAddrVal">—</dd>
+      </dl>
+    </div>
+    <h3 class="h">Notifications</h3>
+    <button class="btn" data-act="notif">⚙ Choose which alerts to get</button>
+  </section>
+</main>
+
+<nav>
+  <div class="wrap">
+    <div class="navbrand h" aria-hidden="true"><i>🐾</i>iPET CARE</div>
+    <button data-go="today" class="on"><i>▦</i>Today</button>
+    <button data-go="pets"><i>🐾</i>Pets</button>
+    <button data-go="live"><i>◉</i>Live</button>
+    <button data-go="forum"><i>💬</i>Forum</button>
+    <button data-go="alerts"><i>⚠</i>Alerts<span class="badge" id="badge" hidden></span></button>
+  </div>
+</nav>
+
+<button class="banner" id="banner">
+  <i>🐾</i>
+  <div class="bt"><small>iPET CARE · now</small><b id="bnt"></b><span id="bnb" style="font-size:14px"></span></div>
+</button>
+<div class="sheet" id="sheet" hidden><div id="sheetbody"></div></div>
+<div class="toast" id="toast"></div>
+
+<!-- FULLSCREEN URGENT ALARM MODAL (VIBRATE + ALARM SIREN) -->
+<div id="alarmModal">
+  <div class="alarm-box">
+    <h1 class="h">🚨 DANGER ZONE ALARM!</h1>
+    <p id="alarmText" style="font-size:16px;margin:12px 0 18px;line-height:1.45"></p>
+    <button class="btn red" style="font-size:16px" onclick="stopAlarm()">✓ I'VE CHECKED — STOP ALARM</button>
+  </div>
+</div>
+
+<script>
+const T = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const pad = n => String(n).padStart(2, '0');
+const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dOff = n => { const d = today0(); d.setDate(d.getDate()+n); return ymd(d); };
+const daysTo = s => Math.round((new Date(s+'T00:00') - today0()) / 864e5);
+const fmtD = s => s ? new Date(s+'T00:00').toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) : '';
+const when = s => { const n = daysTo(s); return n < 0 ? `${pl(-n,'day')} overdue` : n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${pl(n,'day')}`; };
+const fmtTime = iso => iso ? iso.replace('T',' ').slice(11,16) : '';
+const rid = () => 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+
+const SPECIES = {cat:'🐱',dog:'🐶',rabbit:'🐰',hamster:'🐹',bird:'🐦',other:'🐾'};
+const COUNTRIES = ['Taiwan','Vietnam','Japan','South Korea','China','Thailand','United States','United Kingdom','Other / unknown'];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const CATS = {question:'Question',share:'Photos & Vlog',tip:'Tips',health:'Health'};
+const RTYPES = {vaccine:['💉','Vaccine'],vet:['🩺','Vet visit / illness'],medicine:['💊','Medicine'],parasite:['🪲','Deworming / flea'],groom:['✂️','Grooming'],other:['📝','Other note']};
+const REPEAT = {none:'Does not repeat',daily:'Every day',weekly:'Every week',monthly:'Every month',yearly:'Every year'};
+const LEAD = {0:'On the day',1:'1 day before',3:'3 days before',7:'1 week before'};
+const ACTION_VI = {curling_up:'Curling up',stretching:'Stretching',paw_licking:'Paw licking',grooming:'Grooming',playing:'Playing'};
+const NTYPES = [
+  ['danger','Danger zone alarm (3×/8h or >5 min)','alarm',1],
+  ['health','Vaccine and vet reminders','popup',1],
+  ['litter','Litter box visit logged','app',0],
+  ['highlight','Cute 10–15s vlog clip ready','app',0]
+];
+
+// Global state synced with Raspberry Pi 5 FastAPI backend
+let tab = 'today';
+let selPetName = null;
+let pets = [];
+let zones = [];
+let alerts = [];
+let events = [];
+let highlights = [];
+let forumPosts = [];
+let dash = { status: {}, summary_by_pet: {}, litter_stats: [] };
+let owner = { name: 'Pet Owner', city: '', ename: '', ephone: '', vet: '' };
+let appSettings = { delivery: { danger:'alarm', health:'popup', litter:'app', highlight:'app' }, quiet: true };
+let fcat = 'all', fq = '', openThread = new Set();
+let drawPoints = [];
+let audioCtx = null, alarmTimer = null, currentAlarmId = null;
+
+// Live clock
+function updateClock() {
+  const d = new Date();
+  T('clock').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+setInterval(updateClock, 1000); updateClock();
+
+// Toast & Banner
+let tt, bt;
+function toast(m) { const el = T('toast'); el.textContent = m; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2800); }
+function banner(t, b) { T('bnt').textContent = t; T('bnb').textContent = b; T('banner').classList.add('on'); clearTimeout(bt); bt = setTimeout(() => T('banner').classList.remove('on'), 6000); }
+T('banner').onclick = () => { T('banner').classList.remove('on'); go('alerts'); };
+
+// Sheet helpers
+function openSheet(html) { T('sheetbody').innerHTML = html; T('sheet').hidden = false; T('sheetbody').scrollTop = 0; }
+function closeSheet() { T('sheet').hidden = true; T('sheetbody').innerHTML = ''; }
+T('sheet').addEventListener('click', e => { if (e.target === T('sheet')) closeSheet(); });
+const shead = t => `<div class="shead"><b class="h" style="font-size:22px">${t}</b><button class="sm" data-act="close" aria-label="Close">✕</button></div>`;
+
+// Navigation
+function go(s) {
+  tab = s;
+  document.querySelectorAll('main section').forEach(x => x.hidden = x.id !== s);
+  document.querySelectorAll('nav button').forEach(a => a.classList.toggle('on', a.dataset.go === s));
+  T('tabname').textContent = s === 'profile' ? 'Account' : s[0].toUpperCase() + s.slice(1);
+  window.scrollTo(0, 0);
+  if (s === 'live') setTimeout(resizeCanvas, 120);
+  if (s === 'forum') loadForum();
+  render();
+}
+T('mebtn').onclick = () => go('profile');
+
+// Avatar & Age helpers
+function ageStr(i) {
+  if (!i || !i.by) return '';
+  const n = new Date(), m = (n.getFullYear() - i.by) * 12 + (n.getMonth() + 1 - (i.bm || 1));
+  if (m < 0) return '';
+  const y = Math.floor(m / 12), mo = m % 12;
+  return y ? `${pl(y,'year')}${i.bm && mo ? ` ${pl(mo,'month')}` : ''}` : pl(mo,'month');
+}
+function petAvatar(p, cls = 'av') {
+  if (p && p.avatar_url) return `<img class="${cls}" src="${esc(p.avatar_url)}" alt="">`;
+  return `<span class="${cls}">${SPECIES[p?.info?.species] || '🐱'}</span>`;
+}
+function advanceDate(s, rep) {
+  const d = new Date(s + 'T00:00');
+  if (rep === 'daily') d.setDate(d.getDate() + 1);
+  else if (rep === 'weekly') d.setDate(d.getDate() + 7);
+  else if (rep === 'monthly') d.setMonth(d.getMonth() + 1);
+  else if (rep === 'yearly') d.setFullYear(d.getFullYear() + 1);
+  return ymd(d);
+}
+
+// ---------------- ALARM AUDIO + VIBRATION ----------------
+function unlockAlarmAudio() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!audioCtx) audioCtx = new AC();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const b = T('soundBtn');
+  b.textContent = '🔊 Sound ON';
+  b.className = 'pill g';
+  toast('Alarm siren ready on this device');
+}
+
+function playSirenBeep() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx) audioCtx = new AC();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(920, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(460, audioCtx.currentTime + 0.35);
+    gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+  } catch (e) {}
+}
+
+function triggerUrgentAlarm(alertObj) {
+  currentAlarmId = alertObj.id;
+  T('alarmText').textContent = alertObj.message;
+  T('alarmModal').style.display = 'flex';
+  stopAlarmMedia();
+  playSirenBeep();
+  if (navigator.vibrate) navigator.vibrate([500, 200, 500, 200, 500]);
+  alarmTimer = setInterval(() => {
+    playSirenBeep();
+    if (navigator.vibrate) navigator.vibrate([450, 200, 450]);
+  }, 1150);
+}
+
+function stopAlarmMedia() {
+  if (alarmTimer) { clearInterval(alarmTimer); alarmTimer = null; }
+  if (navigator.vibrate) navigator.vibrate(0);
+}
+
+async function stopAlarm() {
+  stopAlarmMedia();
+  T('alarmModal').style.display = 'none';
+  if (currentAlarmId) {
+    await fetch(`/api/alerts/${currentAlarmId}/ack`, { method: 'POST' });
+    currentAlarmId = null;
+    loadAlerts();
+  }
+}
+
+// ---------------- ZONE POLYGON DRAWING ON LIVE STREAM ----------------
+const zCanvas = T('zoneCanvas');
+const zCtx = zCanvas.getContext('2d');
+
+function resizeCanvas() {
+  const rect = zCanvas.getBoundingClientRect();
+  if (!rect.width) return;
+  zCanvas.width = rect.width;
+  zCanvas.height = rect.height;
+  renderZoneDraft();
+}
+window.addEventListener('resize', resizeCanvas);
+
+zCanvas.addEventListener('pointerdown', e => {
+  const rect = zCanvas.getBoundingClientRect();
+  const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+  drawPoints.push([Number(nx.toFixed(4)), Number(ny.toFixed(4))]);
+  renderZoneDraft();
+});
+
+function renderZoneDraft() {
+  zCtx.clearRect(0, 0, zCanvas.width, zCanvas.height);
+  if (!drawPoints.length) return;
+  const isDanger = T('zoneType').value === 'danger';
+  const stroke = isDanger ? '#c9442f' : '#2563eb';
+  const fill = isDanger ? 'rgba(201,68,47,0.30)' : 'rgba(37,99,235,0.30)';
+  zCtx.beginPath();
+  drawPoints.forEach(([nx, ny], idx) => {
+    const px = nx * zCanvas.width, py = ny * zCanvas.height;
+    if (idx === 0) zCtx.moveTo(px, py); else zCtx.lineTo(px, py);
+  });
+  if (drawPoints.length >= 3) { zCtx.closePath(); zCtx.fillStyle = fill; zCtx.fill(); }
+  zCtx.strokeStyle = stroke; zCtx.lineWidth = 3; zCtx.stroke();
+  drawPoints.forEach(([nx, ny]) => {
+    const px = nx * zCanvas.width, py = ny * zCanvas.height;
+    zCtx.beginPath(); zCtx.arc(px, py, 6, 0, Math.PI * 2);
+    zCtx.fillStyle = '#fff'; zCtx.fill(); zCtx.strokeStyle = stroke; zCtx.lineWidth = 2; zCtx.stroke();
+  });
+}
+
+function undoZonePoint() { drawPoints.pop(); renderZoneDraft(); }
+function clearZoneDraft() { drawPoints = []; renderZoneDraft(); }
+
+async function saveZone() {
+  const name = T('zoneName').value.trim();
+  const zone_type = T('zoneType').value;
+  if (!name) return toast('Enter a zone name first');
+  if (drawPoints.length < 3) return toast('Tap at least 3 points on the camera');
+  const res = await fetch('/api/zones', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, zone_type, points: drawPoints })
+  });
+  if (!res.ok) return toast('Could not save zone');
+  T('zoneName').value = '';
+  clearZoneDraft();
+  toast(`Saved zone "${name}"`);
+  loadZones();
+}
+
+async function deleteZone(id) {
+  await fetch(`/api/zones/${id}`, { method: 'DELETE' });
+  toast('Zone removed');
+  loadZones();
+}
+
+// ---------------- API LOADERS ----------------
+async function apiJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(r.statusText);
+  return r.json();
+}
+
+async function loadDashboard() {
+  try {
+    dash = await apiJson('/api/dashboard/today');
+    renderStatusBar();
+    renderToday();
+    renderProfileHardware();
+  } catch (e) {
+    T('piStatusText').textContent = 'Camera hub offline — reconnecting…';
+  }
+}
+
+async function loadPets() {
+  pets = await apiJson('/api/pets');
+  if (!selPetName && pets.length) selPetName = pets[0].name;
+  render();
+}
+async function loadZones() { zones = await apiJson('/api/zones'); renderZones(); }
+async function loadAlerts() { alerts = await apiJson('/api/alerts'); renderAlerts(); renderToday(); }
+async function loadEvents() { events = await apiJson('/api/events?limit=40'); renderAlerts(); }
+async function loadHighlights() { highlights = await apiJson('/api/highlights'); renderHighlights(); renderToday(); }
+async function loadForum() { forumPosts = await apiJson('/api/forum/posts'); renderForum(); }
+async function loadOwnerAndSettings() {
+  try {
+    owner = await apiJson('/api/owner');
+    appSettings = await apiJson('/api/settings');
+    T('o_name').value = owner.name || '';
+    T('o_city').value = owner.city || '';
+    T('o_ename').value = owner.ename || '';
+    T('o_ephone').value = owner.ephone || '';
+    T('o_vet').value = owner.vet || '';
+    T('pname').textContent = owner.name || 'Pet Owner';
+  } catch (e) {}
+}
+
+async function toggleDemoMode() {
+  const next = !(dash.status && dash.status.demo_mode);
+  await fetch('/api/config/demo', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ demo_mode: next })
+  });
+  toast(next ? 'DEMO MODE ON (10s stay / 3× in 2 min)' : 'REAL MODE ON (5 min stay / 3× in 8h)');
+  loadDashboard();
+}
+
+async function triggerHighlight(forceOffline) {
+  T('hlMsg').textContent = 'Working on the 14-second camera buffer…';
+  const res = await fetch(`/api/highlights/analyze-now?force_offline=${forceOffline}`, { method: 'POST' });
+  const data = await res.json();
+  T('hlMsg').textContent = data.message || '';
+}
+
+async function deleteHighlight(id) {
+  await fetch(`/api/highlights/${id}`, { method: 'DELETE' });
+  toast('Clip deleted');
+  loadHighlights();
+}
+
+async function ackAllAlerts() {
+  await fetch('/api/alerts/ack-all', { method: 'POST' });
+  toast('All alerts marked as read');
+  loadAlerts();
+}
+
+// ---------------- RENDERERS ----------------
+function renderStatusBar() {
+  const st = dash.status || {};
+  const mode = st.demo_mode ? 'DEMO (10s / 2m)' : 'REAL (5m / 8h)';
+  T('demoModeBtn').textContent = st.demo_mode ? '⚡ Demo' : '🛡 Real';
+  T('demoModeBtn').className = st.demo_mode ? 'pill o' : 'pill';
+  if (st.error) {
+    T('piStatusText').textContent = `⚠ Camera error: ${st.error}`;
+  } else {
+    T('piStatusText').textContent = `Pi 5 Online · ${st.fps ?? 0} FPS · ${st.video_source || 'camera'} · ${mode}`;
+  }
+  const cats = st.active_cats || [];
+  T('liveCatsTag').textContent = cats.length ? `Seeing: ${cats.join(', ')}` : 'No cat in view';
+  T('geminiBadge').textContent = st.gemini_configured ? 'Gemini AI ✓' : 'No API key';
+}
+
+function renderProfileHardware() {
+  const st = dash.status || {};
+  T('camInputVal').textContent = st.video_source === 'picamera' ? 'Pi Camera Module 3 (CSI)' : 'MP4 Demo Video';
+  T('camStatusVal').innerHTML = st.error
+    ? `<span class="dot err"></span>Error: ${esc(st.error)}`
+    : `<span class="dot"></span>Online (${st.fps ?? 0} FPS)`;
+  T('camModeVal').textContent = st.demo_mode ? 'Demo Mode (10 s stay / 3× in 2 min)' : 'Real Mode (5 min stay / 3× in 8 hours)';
+  T('camGeminiVal').textContent = st.gemini_configured ? 'Connected (Gemini Flash)' : 'Not configured (.env)';
+  T('camAddrVal').textContent = location.origin;
+}
+
+function renderToday() {
+  const unread = alerts.filter(a => !a.acknowledged);
+  T('alertpill').textContent = unread.length ? `⚠ ${pl(unread.length, 'new alert')}` : 'No new alerts';
+  T('alertpill').className = 'pill' + (unread.length ? ' r' : '');
+  T('badge').hidden = !unread.length;
+  T('badge').textContent = unread.length;
+  T('attn').innerHTML = unread.slice(0, 1).map(a =>
+    `<button class="attn" data-go="alerts"><span>🚨</span><span style="flex:1">${esc(a.message)}</span><span>›</span></button>`
+  ).join('');
+
+  // Pet chips
+  const petNames = pets.map(p => p.name);
+  if (!selPetName || !petNames.includes(selPetName)) selPetName = petNames[0] || null;
+
+  T('petchips').innerHTML = pets.map(p =>
+    `<button class="chip ${p.name === selPetName ? 'on' : ''}" data-sel="${esc(p.name)}">${petAvatar(p)}${esc(p.name)}</button>`
+  ).join('') + `<button class="chip t" data-act="addpet">+ Add cat</button>`;
+
+  const curPet = pets.find(p => p.name === selPetName);
+  const sum = (dash.summary_by_pet && selPetName && dash.summary_by_pet[selPetName]) || {
+    litter_visits: 0, litter_duration_sec: 0, danger_visits: 0, danger_duration_sec: 0, highlights_today: 0, unread_alerts: 0
+  };
+  const st = dash.status || {};
+  const activeZones = (st.active_zones_by_pet && selPetName && st.active_zones_by_pet[selPetName]) || [];
+  const inDangerNow = activeZones.find(z => z.zone_type === 'danger');
+  const inViewNow = (st.active_cats || []).includes(selPetName);
+
+  if (!curPet) {
+    T('status').className = 'status';
+    T('sttick').textContent = '🐾';
+    T('stbig').textContent = 'Add your first cat';
+    T('stsub').textContent = 'Upload 3–5 photos under Pets so Pi 5 recognizes your cat by name.';
+  } else if (inDangerNow || sum.unread_alerts > 0) {
+    T('status').className = 'status r';
+    T('sttick').textContent = '!';
+    T('stbig').textContent = inDangerNow ? `${curPet.name} is in ${inDangerNow.zone_name}!` : `Check ${curPet.name} now`;
+    T('stsub').textContent = inDangerNow
+      ? `Inside danger zone for ${inDangerNow.dwell_sec}s · ${sum.danger_visits} visits today`
+      : `${pl(sum.unread_alerts, 'unacknowledged danger alert')} · tap Alerts to review`;
+  } else if (sum.danger_visits > 0) {
+    T('status').className = 'status o';
+    T('sttick').textContent = '!';
+    T('stbig').textContent = `${curPet.name}: watch safety`;
+    T('stsub').textContent = `${inViewNow ? 'In camera view now · ' : ''}Entered danger zone ${pl(sum.danger_visits, 'time')} today`;
+  } else {
+    T('status').className = 'status';
+    T('sttick').textContent = '✓';
+    T('stbig').textContent = `${curPet.name} is OK today`;
+    T('stsub').textContent = `${inViewNow ? 'In camera view now' : 'Safe & monitored'} · ${pl(sum.litter_visits, 'litter visit')} today`;
+  }
+
+  T('habits').innerHTML = [
+    ['🧺', 'Litter box today', `${pl(sum.litter_visits, 'visit')}`, sum.litter_duration_sec ? `<i class="tag">${sum.litter_duration_sec}s total</i>` : '<i class="tag">tracked</i>'],
+    ['⛔', 'No-Go danger visits', `${pl(sum.danger_visits, 'entry')}`, sum.danger_visits >= 3 ? '<i class="tag danger">alarm!</i>' : sum.danger_visits > 0 ? '<i class="tag warn">logged</i>' : '<i class="tag">safe</i>'],
+    ['🎬', 'Cute Vlog clips', `${pl(sum.highlights_today, 'clip')}`, '<i class="tag">10–15 s</i>'],
+    ['📷', 'AI recognition', curPet ? `${pl(curPet.image_count, 'sample')}` : '0 samples', curPet && curPet.image_count >= 3 ? '<i class="tag">ready</i>' : '<i class="tag warn">add photos</i>']
+  ].map(x => `<div class="it"><div class="ic">${x[0]}</div><b>${x[1]}</b><span>${x[2]}</span>${x[3]}</div>`).join('');
+
+  // Latest moments for selected pet (or all)
+  const myClips = highlights.filter(h => !selPetName || h.pet_name === selPetName).slice(0, 3);
+  T('todayclips').innerHTML = myClips.length
+    ? `<div class="clips">${myClips.map(c =>
+        `<button class="clipb" onclick="go('live')" aria-label="${esc(c.caption)}">
+          <img src="${esc(c.thumbnail_url || '')}" alt="">
+          <span>▶ ${esc(ACTION_VI[c.action_type] || c.action_type)}</span>
+        </button>`
+      ).join('')}</div>`
+    : '<div class="muted">No cute clips saved yet. Pi 5 automatically records 10–15s clips when your cat curls up, stretches, or licks its paws.</div>';
+
+  // Upcoming care reminders across all pets
+  const ups = [];
+  pets.forEach(p => (p.reminders || []).forEach(r => {
+    if (!r.done && daysTo(r.date) <= 45) ups.push({ p, r });
+  }));
+  ups.sort((a, b) => a.r.date.localeCompare(b.r.date));
+  T('upcare').innerHTML = ups.slice(0, 3).map(({ p, r }) =>
+    `<button class="up" data-pet="${p.id}" data-view="rem">${petAvatar(p)}<span class="t"><b style="font-size:15px">${esc(r.title)}</b><br><span class="muted">${esc(p.name)} · ${fmtD(r.date)}</span></span><span class="w ${daysTo(r.date) < 0 ? 'late' : ''}">${when(r.date)}</span></button>`
+  ).join('') || '<div class="muted">No upcoming care reminders. Tap a pet under Pets to add vaccine or vet reminders.</div>';
+}
+
+function renderPets() {
+  T('petcount').textContent = `${pl(pets.length, 'cat')} registered · Pi 5 identifies each cat by its uploaded photos`;
+  T('petcards').innerHTML = pets.map(p => {
+    const i = p.info || {};
+    const inView = (dash.status?.active_cats || []).includes(p.name);
+    const pct = Math.min(100, Math.round((p.image_count / 5) * 100));
+    return `<div class="card">
+      <button class="pet" data-pet="${p.id}">
+        ${petAvatar(p, 'ph')}
+        <div style="flex:1">
+          <div class="nm h">${esc(p.name)}</div>
+          <div class="muted">${esc([i.species ? i.species[0].toUpperCase() + i.species.slice(1) : 'Cat', i.sex, ageStr(i)].filter(Boolean).join(' · '))}</div>
+          <div class="muted">${inView ? '🟢 In camera view right now' : 'Monitored by Pi 5 camera'}</div>
+        </div>
+        <span>›</span>
+      </button>
+      <div class="muted" style="margin-top:8px">AI Re-ID gallery: ${pl(p.image_count, 'photo')} ${p.image_count < 3 ? '(add 3–5 photos for best accuracy)' : '✓'}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+    </div>`;
+  }).join('') || '<div class="card">No cats added yet. Tap <b>+ Add a cat</b> to upload photos and teach the Pi camera!</div>';
+}
+
+function renderZones() {
+  const el = T('zoneList');
+  if (!zones.length) {
+    el.innerHTML = '<div class="muted">No zones saved yet. Tap points on the camera view above to create one.</div>';
+    return;
+  }
+  el.innerHTML = zones.map(z => `
+    <div class="it" style="background:var(--soft);margin-bottom:6px">
+      <span class="tag ${z.zone_type === 'danger' ? 'danger' : 'litter'}">${z.zone_type === 'danger' ? 'NO-GO' : 'LITTER'}</span>
+      <b>${esc(z.name)}</b>
+      <button class="sm" onclick="deleteZone(${z.id})">Delete</button>
+    </div>
+  `).join('');
+}
+
+function renderHighlights() {
+  const el = T('vlogList');
+  if (!highlights.length) {
+    el.innerHTML = '<div class="card muted">No cute Vlog clips yet. Tap <b>✨ Analyze now (Gemini AI)</b> or wait for your cat to stretch, curl up, or lick its paws.</div>';
+    return;
+  }
+  el.innerHTML = highlights.map(h => `
+    <div class="vlog-card">
+      <video controls playsinline preload="metadata" poster="${esc(h.thumbnail_url || '')}">
+        <source src="${esc(h.video_url)}" type="video/mp4">
+      </video>
+      <div class="vlog-body">
+        <div class="row">
+          <div><span class="tag warn">${esc(ACTION_VI[h.action_type] || h.action_type)}</span> <b style="margin-left:6px">${esc(h.pet_name)}</b></div>
+          <span class="muted">${h.duration_sec}s · ${fmtTime(h.created_at)}</span>
+        </div>
+        <div style="margin:8px 0;font-size:15px">${esc(h.caption)}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="sm" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(h.video_url)}" download>⬇ Download MP4</a>
+          <button class="sm on" onclick="shareClipToForum('${esc(h.video_url)}','${esc(h.pet_name)}','${esc(h.caption)}')">💬 Share to Forum</button>
+          <button class="sm" style="margin-left:auto" onclick="deleteHighlight(${h.id})">Delete</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAlerts() {
+  const modeStr = dash.status?.demo_mode ? 'Demo: 3× in 2 min or >10 s stay' : 'Real: 3× in 8 hours or >5 min stay';
+  T('alsum').textContent = `Danger alarm triggers on ${modeStr}. Quiet hours ${appSettings.quiet ? '22:00–07:00' : 'off'}.`;
+  T('impl').innerHTML = alerts.map(a => `
+    <div class="al ${a.acknowledged ? '' : 'imp'}">
+      <div class="ic">🚨</div>
+      <div class="t">
+        <b>${esc(a.pet_name)} · ${esc(a.zone_name)}</b>
+        <div>${esc(a.message)}</div>
+        <div class="muted">${a.created_at.replace('T',' ')} · ${a.reason === 'prolonged_stay' ? 'Stayed too long' : 'Repeated entry'}</div>
+      </div>
+      ${a.acknowledged ? '' : '<span class="new"></span>'}
+    </div>
+  `).join('') || '<div class="muted">No danger alarms triggered. 🎉</div>';
+
+  T('events').innerHTML = events.map(ev => `
+    <div class="ev">
+      <em>${fmtTime(ev.enter_time)}</em>
+      <span class="t">
+        <span class="tag ${ev.zone_type === 'danger' ? 'danger' : 'litter'}" style="margin-right:6px">${ev.zone_type === 'danger' ? 'NO-GO' : 'LITTER'}</span>
+        <b>${esc(ev.pet_name)}</b> → ${esc(ev.zone_name)}
+        <span class="muted">(${ev.exit_time ? ev.duration_sec + 's' : 'inside now'})</span>
+      </span>
+    </div>
+  `).join('') || '<div class="muted" style="padding:8px 0">No zone or litter visits logged yet.</div>';
+}
+
+function renderForum() {
+  T('fcats').innerHTML = [['all', 'All'], ...Object.entries(CATS)].map(([k, v]) =>
+    `<button class="chip t ${fcat === k ? 'on' : ''}" onclick="fcat='${k}';renderForum()">${v}</button>`
+  ).join('');
+
+  const q = fq.toLowerCase();
+  const list = forumPosts.filter(p =>
+    (fcat === 'all' || p.cat === fcat) &&
+    (!q || (p.text + ' ' + p.pet_name + ' ' + p.author).toLowerCase().includes(q))
+  );
+
+  T('feed').innerHTML = list.map(p => {
+    const open = openThread.has(p.id);
+    const med = p.media || [];
+    return `<article class="post">
+      <div class="ph2">
+        <span class="av" style="width:36px;height:36px;background:var(--solid);color:var(--onsolid)">🐾</span>
+        <div class="who">
+          <b>${esc(p.author)}</b>
+          <div class="muted">${p.created_at.replace('T',' ')} · ${esc(CATS[p.cat] || 'Post')}${p.pet_name ? ' · 🐱 ' + esc(p.pet_name) : ''}</div>
+        </div>
+      </div>
+      ${p.text ? `<div class="ptext">${esc(p.text)}</div>` : ''}
+      ${med.length ? `<div class="media ${med.length === 1 ? 'one' : ''}">${med.map(m =>
+        m.type === 'video'
+          ? `<video controls playsinline preload="metadata" src="${esc(m.url)}"></video>`
+          : `<img loading="lazy" src="${esc(m.url)}" alt="">`
+      ).join('')}</div>` : ''}
+      <div class="pact">
+        <button class="sm" onclick="likePost(${p.id})">♥ ${p.likes_count}</button>
+        <button class="sm" onclick="toggleThread(${p.id})">💬 ${pl((p.replies || []).length, 'reply')}</button>
+        <button class="sm" style="margin-left:auto" onclick="deletePost(${p.id})">Delete</button>
+      </div>
+      ${open ? `<div style="margin-top:10px">
+        ${(p.replies || []).map(r => `<div class="reply"><span>🐾</span><div><b style="font-size:13px">${esc(r.author)}</b> <span class="muted">${fmtTime(r.created_at)}</span><div class="ptext">${esc(r.text)}</div></div></div>`).join('')}
+        <form onsubmit="submitReply(event,${p.id})" style="display:flex;gap:6px;margin-top:8px">
+          <input id="rep_${p.id}" maxlength="500" placeholder="Write a reply…" required>
+          <button class="sm on" type="submit">Send</button>
+        </form>
+      </div>` : ''}
+    </article>`;
+  }).join('') || '<div class="card muted">No posts yet. Share your cat\'s first vlog clip!</div>';
+}
+
+function render() {
+  renderStatusBar();
+  renderToday();
+  renderPets();
+  renderZones();
+  renderHighlights();
+  renderAlerts();
+  renderProfileHardware();
+  if (tab === 'forum') renderForum();
+}
+
+// ---------------- PET PASSPORT SHEET & FORMS ----------------
+function petSheet(id, view = 'info') {
+  const p = pets.find(x => x.id === Number(id));
+  if (!p) return;
+  const i = p.info || {};
+  const hs = (p.health || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  const rs = (p.reminders || []).filter(r => !r.done).sort((a, b) => a.date.localeCompare(b.date));
+  const rows = [
+    ['Species', (SPECIES[i.species] || '🐱') + ' ' + (i.species || 'cat')],
+    ['Sex', i.sex],
+    ['Born', i.by ? `${i.bm ? MONTHS[i.bm - 1] + ' ' : ''}${i.by}` : ''],
+    ['Age', ageStr(i)],
+    ['Origin', i.country],
+    ['Weight', i.weight ? `${i.weight} kg` : ''],
+    ['Microchip', i.chip],
+    ['Vet clinic', i.vet],
+    ['Food & allergies', i.food],
+    ['Notes', i.notes]
+  ];
+
+  const tabs = `<div class="seg3" style="width:100%;margin:12px 0">
+    <button style="flex:1" data-ptab="info" data-id="${p.id}" class="${view === 'info' ? 'on' : ''}">Profile</button>
+    <button style="flex:1" data-ptab="health" data-id="${p.id}" class="${view === 'health' ? 'on' : ''}">Health (${hs.length})</button>
+    <button style="flex:1" data-ptab="rem" data-id="${p.id}" class="${view === 'rem' ? 'on' : ''}">Reminders (${rs.length})</button>
+  </div>`;
+
+  let body = '';
+  if (view === 'info') {
+    body = `<dl class="kv" style="padding:0 2px">${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1] ? esc(r[1]) : '<span class="muted">Not added</span>'}</dd>`).join('')}<dt>AI samples</dt><dd>${pl(p.image_count, 'photo')}</dd></dl>
+    <div class="pet-thumbs">${(p.images || []).map(im => `<img src="${esc(im.url)}" alt="">`).join('')}</div>
+    <div class="g2" style="margin-top:14px">
+      <button class="btn dark" data-act="editpet" data-id="${p.id}">✎ Edit details</button>
+      <button class="btn orange" data-act="addphotos" data-id="${p.id}">📷 Add AI photos</button>
+    </div>
+    <div style="margin-top:8px"><button class="btn red" data-act="delpet" data-id="${p.id}">Remove ${esc(p.name)}</button></div>`;
+  } else if (view === 'health') {
+    body = `<button class="btn dark" data-act="addrec" data-id="${p.id}">+ Add health record</button>
+    <div style="margin-top:10px">${hs.map(h => `<div class="hrec"><span class="ri">${RTYPES[h.type]?.[0] || '📝'}</span><div class="t"><b>${esc(h.title)}</b><div class="muted">${fmtD(h.date)} · ${esc(RTYPES[h.type]?.[1] || 'Note')}</div>${h.notes ? `<div style="margin-top:4px">${esc(h.notes)}</div>` : ''}</div><button class="sm" onclick="deleteHealthRec(${p.id},'${h.id}')">✕</button></div>`).join('') || '<div class="muted">No health records yet.</div>'}</div>`;
+  } else if (view === 'rem') {
+    body = `<button class="btn dark" data-act="addrem" data-id="${p.id}">+ Add reminder</button>
+    <div style="margin-top:10px">${rs.map(r => `<div class="hrec ${daysTo(r.date) <= (+r.lead || 1) ? 'due' : ''}"><span class="ri">⏰</span><div class="t"><b>${esc(r.title)}</b><div class="muted">${fmtD(r.date)} · ${when(r.date)}</div></div><button class="sm" onclick="completeRem(${p.id},'${r.id}')">✓ Done</button></div>`).join('') || '<div class="muted">No upcoming reminders.</div>'}</div>`;
+  }
+
+  openSheet(shead('Pet passport') + `<div class="pass"><div class="top">${petAvatar(p, 'ph')}<div><div class="nm h">${esc(p.name)}</div><div>${esc([i.species || 'cat', i.sex, ageStr(i)].filter(Boolean).join(' · '))}</div></div></div></div>${tabs}${body}`);
+}
+
+function petForm(id = null) {
+  const p = id ? pets.find(x => x.id === Number(id)) : null;
+  const i = p ? (p.info || {}) : { species: 'cat' };
+  const yr = new Date().getFullYear();
+  const opt = (arr, v) => arr.map(a => { const [val, lab] = Array.isArray(a) ? a : [a, a]; return `<option value="${esc(val)}" ${String(v ?? '') === String(val) ? 'selected' : ''}>${esc(lab)}</option>`; }).join('');
+
+  openSheet(shead(p ? 'Edit ' + esc(p.name) : 'Add a cat for AI Re-ID') + `<form id="petform">
+    <label class="f" for="f_name">Cat's name *</label>
+    <input id="f_name" maxlength="24" required value="${esc(p ? p.name : '')}" placeholder="e.g. Mochi, Mun">
+    ${p ? '' : `<label class="f" for="f_photos">Upload 3–5 clear photos of this cat *</label>
+    <input id="f_photos" type="file" accept="image/*" multiple required>
+    <div class="muted" style="margin-top:4px">Pi 5 automatically crops the cat and learns its face & coat colors so the camera names it live.</div>`}
+    <div class="g2">
+      <div><label class="f" for="f_sex">Sex</label><select id="f_sex">${opt([['','Choose'],'Male','Female','Unknown'], i.sex)}</select></div>
+      <div><label class="f" for="f_weight">Weight (kg)</label><input id="f_weight" type="number" step="0.1" value="${esc(i.weight || '')}"></div>
+    </div>
+    <div class="g2">
+      <div><label class="f" for="f_by">Birth year</label><input id="f_by" type="number" min="1995" max="${yr}" value="${esc(i.by || '')}" placeholder="${yr - 2}"></div>
+      <div><label class="f" for="f_bm">Birth month</label><select id="f_bm">${opt([['','Not sure'], ...MONTHS.map((m,k)=>[k+1,m])], i.bm)}</select></div>
+    </div>
+    <label class="f" for="f_country">Country</label><select id="f_country">${opt([['','Choose'], ...COUNTRIES], i.country)}</select>
+    <label class="f" for="f_vet">Vet clinic</label><input id="f_vet" maxlength="60" value="${esc(i.vet || '')}">
+    <label class="f" for="f_food">Food & allergies</label><input id="f_food" maxlength="80" value="${esc(i.food || '')}">
+    <label class="f" for="f_notes">Notes</label><textarea id="f_notes" maxlength="300">${esc(i.notes || '')}</textarea>
+    <button class="btn dark" id="pf_submit" type="submit" style="margin-top:14px">${p ? 'Save changes' : 'Save & Teach Pi 5 AI'}</button>
+  </form>`);
+
+  T('petform').onsubmit = async ev => {
+    ev.preventDefault();
+    const btn = T('pf_submit'); btn.disabled = true; btn.textContent = 'Processing with AI…';
+    const g = k => T(k).value.trim();
+    const info = { species: 'cat', sex: g('f_sex'), weight: g('f_weight'), by: +g('f_by') || null, bm: +g('f_bm') || null, country: g('f_country'), vet: g('f_vet'), food: g('f_food'), notes: g('f_notes') };
+    try {
+      if (p) {
+        await fetch(`/api/pets/${p.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: g('f_name'), info })
+        });
+        toast('Updated pet profile');
+      } else {
+        const fd = new FormData();
+        fd.append('name', g('f_name'));
+        fd.append('info_json', JSON.stringify(info));
+        for (const f of T('f_photos').files) fd.append('files', f);
+        const res = await fetch('/api/pets', { method: 'POST', body: fd });
+        if (!res.ok) throw new Error((await res.json()).detail || 'Upload failed');
+        const out = await res.json();
+        selPetName = out.pet.name;
+        toast(`Saved ${out.pet.name}! AI learned ${out.saved_images} photo(s)`);
+      }
+      closeSheet();
+      await loadPets();
+    } catch (e) {
+      toast(e.message || 'Could not save pet');
+      btn.disabled = false; btn.textContent = p ? 'Save changes' : 'Save & Teach Pi 5 AI';
+    }
+  };
+}
+
+function addPhotosSheet(id) {
+  const p = pets.find(x => x.id === Number(id));
+  if (!p) return;
+  openSheet(shead(`Add AI photos · ${esc(p.name)}`) + `<form id="morePhotosForm">
+    <div class="muted">Upload more photos of <b>${esc(p.name)}</b> from different angles (front, side, sleeping) to improve Raspberry Pi recognition accuracy.</div>
+    <label class="f" for="mp_files">Select photos *</label>
+    <input id="mp_files" type="file" accept="image/*" multiple required>
+    <button class="btn dark" id="mp_btn" type="submit" style="margin-top:14px">Upload & Update AI</button>
+  </form>`);
+  T('morePhotosForm').onsubmit = async ev => {
+    ev.preventDefault();
+    T('mp_btn').disabled = true; T('mp_btn').textContent = 'Learning…';
+    const fd = new FormData();
+    for (const f of T('mp_files').files) fd.append('files', f);
+    const res = await fetch(`/api/pets/${p.id}/photos`, { method: 'POST', body: fd });
+    if (res.ok) {
+      const out = await res.json();
+      toast(`Added ${out.saved_images} photo(s) to ${p.name}`);
+      await loadPets();
+      petSheet(p.id, 'info');
+    } else {
+      toast('Upload failed');
+      T('mp_btn').disabled = false;
+    }
+  };
+}
+
+function addHealthForm(id) {
+  const p = pets.find(x => x.id === Number(id));
+  if (!p) return;
+  openSheet(shead('New health record · ' + esc(p.name)) + `<form id="recform">
+    <label class="f" for="r_type">Type</label><select id="r_type">${Object.entries(RTYPES).map(([k,v])=>`<option value="${k}">${v[0]} ${v[1]}</option>`).join('')}</select>
+    <label class="f" for="r_title">What *</label><input id="r_title" required placeholder="e.g. FVRCP vaccine, vet check-up">
+    <label class="f" for="r_date">Date</label><input id="r_date" type="date" value="${dOff(0)}">
+    <label class="f" for="r_notes">Notes</label><textarea id="r_notes" placeholder="Vet advice, medicine dose…"></textarea>
+    <button class="btn dark" type="submit" style="margin-top:14px">Save record</button>
+  </form>`);
+  T('recform').onsubmit = async ev => {
+    ev.preventDefault();
+    const health = [...(p.health || []), { id: rid(), type: T('r_type').value, date: T('r_date').value || dOff(0), title: T('r_title').value.trim(), notes: T('r_notes').value.trim() }];
+    await fetch(`/api/pets/${p.id}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ health }) });
+    await loadPets();
+    petSheet(p.id, 'health');
+    toast('Health record saved');
+  };
+}
+
+async function deleteHealthRec(pid, hid) {
+  const p = pets.find(x => x.id === Number(pid)); if (!p) return;
+  const health = (p.health || []).filter(h => h.id !== hid);
+  await fetch(`/api/pets/${p.id}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ health }) });
+  await loadPets();
+  petSheet(p.id, 'health');
+}
+
+function addRemForm(id) {
+  const p = pets.find(x => x.id === Number(id));
+  if (!p) return;
+  openSheet(shead('New reminder · ' + esc(p.name)) + `<form id="remform">
+    <label class="f" for="m_title">Remind me to *</label><input id="m_title" required placeholder="e.g. Flea drops, vaccine booster">
+    <div class="g2">
+      <div><label class="f" for="m_date">Date</label><input id="m_date" type="date" value="${dOff(1)}"></div>
+      <div><label class="f" for="m_rep">Repeat</label><select id="m_rep">${Object.entries(REPEAT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
+    </div>
+    <button class="btn dark" type="submit" style="margin-top:14px">Save reminder</button>
+  </form>`);
+  T('remform').onsubmit = async ev => {
+    ev.preventDefault();
+    const reminders = [...(p.reminders || []), { id: rid(), title: T('m_title').value.trim(), date: T('m_date').value || dOff(1), repeat: T('m_rep').value, lead: 1, done: false }];
+    await fetch(`/api/pets/${p.id}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ reminders }) });
+    await loadPets();
+    petSheet(p.id, 'rem');
+    toast('Reminder saved');
+  };
+}
+
+async function completeRem(pid, remId) {
+  const p = pets.find(x => x.id === Number(pid)); if (!p) return;
+  const reminders = (p.reminders || []).map(r => {
+    if (r.id !== remId) return r;
+    if (r.repeat && r.repeat !== 'none') return { ...r, date: advanceDate(r.date, r.repeat) };
+    return { ...r, done: true };
+  });
+  await fetch(`/api/pets/${p.id}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ reminders }) });
+  await loadPets();
+  petSheet(p.id, 'rem');
+  toast('Marked as done');
+}
+
+// ---------------- NOTIFICATION SETTINGS SHEET ----------------
+function notifSheet() {
+  const row = x => `<div class="nt"><span>${esc(x[1])}</span><div class="seg3">${[['alarm','Alarm'],['popup','Pop-up'],['app','In app'],['off','Off']].filter(m => x[0]==='danger' ? m[0]!=='popup' : m[0]!=='alarm').map(m =>
+    `<button onclick="setNotif('${x[0]}','${m[0]}')" class="${appSettings.delivery[x[0]] === m[0] ? 'on' : ''}">${m[1]}</button>`
+  ).join('')}</div></div>`;
+  openSheet(shead('Alert settings') + `<div class="muted">Configure how Raspberry Pi 5 alerts reach this phone.</div>
+    ${NTYPES.map(row).join('')}
+    <div class="nt"><span><b>Quiet hours 22:00–07:00</b><br><span class="muted">Danger zone alarms always sound</span></span>
+      <div class="seg3"><button onclick="setQuiet(true)" class="${appSettings.quiet ? 'on' : ''}">On</button><button onclick="setQuiet(false)" class="${appSettings.quiet ? '' : 'on'}">Off</button></div>
+    </div>
+    <button class="btn red" style="margin-top:14px" onclick="closeSheet();triggerUrgentAlarm({id:null,message:'Test Alarm: Mochi entered Window Sill 3 times!'})">🚨 Test Urgent Alarm (Sound + Vibrate)</button>`);
+}
+
+async function setNotif(k, v) {
+  appSettings.delivery[k] = v;
+  await fetch('/api/settings', { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(appSettings) });
+  notifSheet(); renderAlerts();
+}
+async function setQuiet(q) {
+  appSettings.quiet = q;
+  await fetch('/api/settings', { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(appSettings) });
+  notifSheet(); renderAlerts();
+}
+
+// ---------------- FORUM COMPOSER & ACTIONS ----------------
+function openComposer(prefillUrl = '', prefillPet = '', prefillText = '') {
+  openSheet(shead('New forum post') + `<form id="cform">
+    <label class="f" for="c_text" style="margin-top:0">Caption / question</label>
+    <textarea id="c_text" maxlength="1000" placeholder="Share a cute cat moment or ask a tip…">${esc(prefillText)}</textarea>
+    <div class="g2" style="margin-top:8px">
+      <select id="c_cat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${k==='share'?'selected':''}>${v}</option>`).join('')}</select>
+      <input id="c_pet" maxlength="20" placeholder="Cat name" value="${esc(prefillPet)}">
+    </div>
+    ${prefillUrl ? `<div class="muted" style="margin-top:8px">🎬 Attached Vlog clip: <b>${esc(prefillUrl.split('/').pop())}</b></div>` : `<label class="f" for="c_files">Photos or videos (optional)</label><input id="c_files" type="file" accept="image/*,video/*" multiple>`}
+    <button class="btn dark" id="c_btn" type="submit" style="margin-top:12px">Post to Forum</button>
+  </form>`);
+  T('cform').onsubmit = async ev => {
+    ev.preventDefault();
+    T('c_btn').disabled = true;
+    const fd = new FormData();
+    fd.append('author', owner.name || 'Pet Owner');
+    fd.append('cat', T('c_cat').value);
+    fd.append('pet_name', T('c_pet').value.trim());
+    fd.append('text', T('c_text').value.trim());
+    if (prefillUrl) fd.append('highlight_url', prefillUrl);
+    if (T('c_files')) { for (const f of T('c_files').files) fd.append('files', f); }
+    const res = await fetch('/api/forum/posts', { method: 'POST', body: fd });
+    if (res.ok) { closeSheet(); toast('Posted to forum'); go('forum'); loadForum(); }
+    else { toast('Could not post'); T('c_btn').disabled = false; }
+  };
+}
+function shareClipToForum(url, petName, caption) { openComposer(url, petName, `${caption} 🐾`); }
+async function likePost(id) { await fetch(`/api/forum/posts/${id}/like`, { method: 'POST' }); loadForum(); }
+function toggleThread(id) { openThread.has(id) ? openThread.delete(id) : openThread.add(id); renderForum(); }
+async function submitReply(ev, postId) {
+  ev.preventDefault();
+  const txt = T('rep_' + postId).value.trim(); if (!txt) return;
+  await fetch(`/api/forum/posts/${postId}/replies`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ author: owner.name || 'Pet Owner', text: txt }) });
+  loadForum();
+}
+async function deletePost(id) { await fetch(`/api/forum/posts/${id}`, { method: 'DELETE' }); toast('Post deleted'); loadForum(); }
+T('fsearch').oninput = () => { fq = T('fsearch').value.trim(); renderForum(); };
+
+// Owner details form
+T('ownerform').onsubmit = async ev => {
+  ev.preventDefault();
+  owner = { name: T('o_name').value.trim() || 'Pet Owner', city: T('o_city').value.trim(), ename: T('o_ename').value.trim(), ephone: T('o_ephone').value.trim(), vet: T('o_vet').value.trim() };
+  await fetch('/api/owner', { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(owner) });
+  T('pname').textContent = owner.name;
+  T('osaved').textContent = 'Saved to Raspberry Pi 5 database ✓';
+  toast('Owner details saved');
+};
+
+// Delegated button clicks
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.go) return go(d.go);
+  if (d.sel) { selPetName = d.sel; renderToday(); return; }
+  if (d.pet) return petSheet(d.pet, d.view || 'info');
+  if (d.ptab) return petSheet(d.id, d.ptab);
+  switch (d.act) {
+    case 'close': closeSheet(); break;
+    case 'addpet': petForm(); break;
+    case 'editpet': petForm(d.id); break;
+    case 'addphotos': addPhotosSheet(d.id); break;
+    case 'addrec': addHealthForm(d.id); break;
+    case 'addrem': addRemForm(d.id); break;
+    case 'delpet':
+      if (confirm('Delete this cat and all its AI photos?')) {
+        await fetch(`/api/pets/${d.id}`, { method: 'DELETE' });
+        closeSheet(); toast('Pet deleted'); loadPets();
+      }
+      break;
+    case 'notif': notifSheet(); break;
+    case 'newpost': openComposer(); break;
+  }
+});
+
+// ---------------- WEBSOCKET REAL-TIME EVENTS FROM PI 5 ----------------
+function connectWS() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  const ws = new WebSocket(`${proto}://${location.host}/ws`);
+  ws.onmessage = ev => {
+    const msg = JSON.parse(ev.data);
+    if (msg.type === 'alarm') {
+      if (appSettings.delivery.danger !== 'off') triggerUrgentAlarm(msg.data);
+      loadAlerts(); loadEvents(); loadDashboard();
+    } else if (msg.type === 'zone_event') {
+      const e = msg.data;
+      if (e.action === 'enter' && e.zone_type === 'litter' && appSettings.delivery.litter === 'popup') {
+        banner(`${e.pet_name} · Litter box`, `Entered ${e.zone_name}`);
+      }
+      loadEvents(); loadDashboard();
+    } else if (msg.type === 'highlight_ready') {
+      const h = msg.data;
+      T('hlMsg').textContent = `🎉 New clip ready: ${h.caption}`;
+      if (appSettings.delivery.highlight !== 'off') banner('New cute Vlog clip!', `${h.pet_name}: ${h.caption}`);
+      loadHighlights(); loadDashboard();
+    }
+  };
+  ws.onclose = () => setTimeout(connectWS, 2500);
+}
+
+// Default owner avatar
+const defaultAv = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#cfd5dc"/><circle cx="20" cy="16" r="7" fill="#fff"/><path d="M6 38c2-9 26-9 28 0" fill="#fff"/></svg>');
+T('meimg').src = defaultAv; T('pimg').src = defaultAv;
+
+// Boot
+connectWS();
+Promise.all([loadOwnerAndSettings(), loadPets(), loadZones(), loadAlerts(), loadEvents(), loadHighlights(), loadDashboard()]);
+setInterval(loadDashboard, 3000);
+setInterval(() => { loadEvents(); loadAlerts(); }, 8000);
+</script>
+</body>
+</html>

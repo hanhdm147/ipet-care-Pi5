@@ -1,0 +1,20 @@
+# Python packages for iPET CARE. Install inside the virtual environment:
+#   pip install -r requirements.txt
+#
+# Installed with apt on Raspberry Pi OS, not with pip:
+#   picamera2 + libcamera (camera_source.py) -> sudo apt install -y python3-picamera2
+#     (the venv must be created with --system-site-packages, see scripts/setup_pi5.sh)
+#   ffmpeg (MP4 export in highlight_recorder.py) -> sudo apt install -y ffmpeg
+#
+# torch and torchvision (used by cat_reid.py) are installed as dependencies of ultralytics.
+# Versions below are the author's pins; they have not been re-tested in this clean-up.
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.20
+python-dotenv==1.0.1
+pydantic==2.10.3
+opencv-python-headless==4.10.0.84
+numpy>=1.26.4,<2.0.0
+Pillow>=10.4.0
+ultralytics>=8.3.0
+google-genai>=1.0.0

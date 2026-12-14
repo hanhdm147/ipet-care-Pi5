@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Secrets: never commit the real .env (keep the template)
+.env
+!.env.example
+
+# Runtime data created by the app (SQLite database, uploaded photos, clips, forum media)
+data/*.db
+data/*.db-*
+data/pets/*
+!data/pets/.gitkeep
+data/highlights/*
+!data/highlights/.gitkeep
+data/videos/*
+!data/videos/.gitkeep
+data/forum/*
+!data/forum/.gitkeep
+exports/
+
+# Model weights (downloaded automatically on first run)
+*.pt
+*.onnx
+
+# Output of scripts/test_camera.py
+test_snapshot.jpg
+
+# Large media
+*.mp4
+*.mov
+*.avi
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*~
+*.swp
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
