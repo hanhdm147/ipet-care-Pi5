@@ -56,7 +56,7 @@ flowchart LR
 | Today page on the phone | ![Today page](docs/images/app_today.png) |
 | Live view with YOLO boxes and cat names | ![Live view](docs/images/live_detection.png) |
 | Drawing a danger zone / litter zone | ![Zones](docs/images/zones.png) |
-| Full-screen danger alarm on the phone | ![Alarm](docs/images/alarm.png) |
+| Full-screen danger alarm on the phone (alarm screen triggered manually for this screenshot) | ![Alarm](docs/images/alarm.png) |
 | Highlight clips chosen by Gemini | ![Clips](docs/images/highlights.png) |
 | Raspberry Pi 5 + Camera Module 3 setup | ![Device](docs/images/device.jpg) |
 | Demo video | [Watch the demo](VIDEO_LINK_HERE) |
@@ -191,15 +191,17 @@ None are stored in the repository. `yolo11n.pt` (YOLO) and the MobileNetV3-Small
 
 ## Team roles and contributions
 
-| Member | Student ID | Role | Main contributions |
-|---|---|---|---|
-| Huynh Dang Minh Han 黃鄧明欣 | 115481602 | ROLE | CONTRIBUTIONS |
-| Le Thi Thuy Duong 黎氏垂楊 | 115481603 | ROLE | CONTRIBUTIONS |
-| Nguyen Hoang Linh 阮皇伶 | 115481605 | ROLE | CONTRIBUTIONS |
-| Arjun 安亞駿 | 115481601 | ROLE | CONTRIBUTIONS |
-| Melissa 孫翊馨 | 113401504 | ROLE | CONTRIBUTIONS |
+The team worked in two sub-teams that met every week, shared progress on GitHub and tested the full system together before each demo.
 
-Examples of roles: user research and design thinking, hardware setup, YOLO and Re-ID, zone and alarm logic, Gemini highlights, web app, testing and demo, presentation.
+| No. | Member | Student ID | Role | Main contributions |
+|---:|---|---|---|---|
+| 1 | Huynh Dang Minh Han 黃鄧明欣 | 115481602 | Raspberry Pi 5 and AI system | Led the project plan and weekly meetings; set up the Raspberry Pi 5 and Camera Module 3; built the AI pipeline on the Pi (YOLO cat detection, multi-cat Re-ID, Gemini highlight clips); connected the backend to the web app; kept the GitHub repository and README up to date |
+| 2 | Le Thi Thuy Duong 黎氏垂楊 | 115481603 | UX/UI design, coding and testing | Designed the mobile-first user flow and screens; coded parts of the web app (Live, zone drawing, Forum); ran user tests and improved the layout based on feedback |
+| 3 | Nguyen Hoang Linh 阮皇伶 | 115481605 | App functions, coding and testing | Designed and coded app functions (Today, Pets, Alerts); tested features on phones and laptops and reported bugs; checked that alarms and zone settings worked end to end |
+| 4 | Melissa 孫翊馨 | 113401504 | UX/UI design, app functions and testing | Designed the visual style and pet profile pages; built and tested app functions such as reminders and the browser demo; tested the full system before the demo and helped prepare the presentation |
+| 5 | Arjun 安亞駿 | 115481601 | Raspberry Pi 5 and AI system | Worked with Han on the Pi 5 hardware and camera setup; built and tested the setup script and camera tests; helped tune detection speed and Re-ID accuracy on the Pi; supported the danger-zone and alarm logic and the live demo setup |
+
+**Shared work:** all five members took part in user research and design thinking, the final presentation and the live demo.
 
 ## Reflection
 
