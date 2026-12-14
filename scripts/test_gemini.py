@@ -1,6 +1,6 @@
 """
-scripts/test_gemini.py - Kiem tra nhanh ket noi Gemini API Key trong file .env.
-Chay tu thu muc goc du an: python scripts/test_gemini.py
+scripts/test_gemini.py - Test the Gemini API key in .env.
+Run python scripts/test_gemini.py from the project root.
 """
 import sys
 from pathlib import Path
@@ -12,7 +12,7 @@ from config import settings
 
 def main():
     if not settings.GEMINI_API_KEY or settings.GEMINI_API_KEY == "YOUR_GEMINI_API_KEY_HERE":
-        print("LOI: Ban chua dien GEMINI_API_KEY trong file .env!")
+        print("Error: Set GEMINI_API_KEY in .env.")
         sys.exit(1)
 
     from google import genai
@@ -22,7 +22,7 @@ def main():
         model=settings.GEMINI_MODEL,
         contents="Reply with one English sentence: Connected to iPET CARE!",
     )
-    print("Phan hoi tu Gemini:", resp.text)
+    print("Gemini response:", resp.text)
 
 
 if __name__ == "__main__":

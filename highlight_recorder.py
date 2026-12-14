@@ -1,9 +1,9 @@
 """
-highlight_recorder.py - Tu dong quay clip Vlog 10-15 giay (Hybrid AI):
-- Duy tri Ring Buffer trong RAM luu 14 giay gan nhat duoi dang JPEG nen (cuc nhe RAM ~4-6MB).
-- Khi meo xuat hien ro va het thoi gian cooldown, gui 4 khung hinh dai dien len Gemini Flash API
-  de xac nhan hanh dong de thuong (cuon minh, duoi minh, liem tay, choi dua...).
-- Xuat clip MP4 chuan H.264 (yuv420p + faststart) bang FFmpeg de phat muot tren moi trinh duyet.
+highlight_recorder.py - Automatically record 10-15 second vlog clips.
+- Keep the last 14 seconds as compressed JPEGs in a ring buffer (about 4-6 MB of RAM).
+- When a cat is clearly visible and the cooldown ends, send four frames to Gemini Flash
+  to check for cute actions like curling up, stretching, licking paws or playing.
+- Use FFmpeg to export H.264 MP4 clips (yuv420p + faststart) for smooth browser playback.
 """
 import collections
 import json
@@ -41,7 +41,7 @@ class HighlightRecorder:
         self._on_highlight_saved = on_highlight_saved
 
     def push_frame(self, frame_bgr: np.ndarray, detections: List[Dict[str, Any]]) -> None:
-        """Nap khung hinh vao Ring Buffer va theo doi thoi gian meo xuat hien."""
+        """Add a frame to the ring buffer and track how long the cat is visible."""
         ok, enc = cv2.imencode(".jpg", frame_bgr, [int(cv2.IMWRITE_JPEG_QUALITY), 80])
         if not ok:
             return
@@ -76,7 +76,7 @@ class HighlightRecorder:
         pet_name: Optional[str] = None,
         force_save_if_no_key: bool = False,
     ) -> Dict[str, Any]:
-        """Kich hoat luong nen phan tich Ring Buffer hien tai."""
+        """Start a background thread to analyze the current ring buffer."""
         if self._worker_busy:
             return {"started": False, "message": "Analysing the previous clip, please wait a few seconds."}
 
@@ -135,7 +135,7 @@ class HighlightRecorder:
         return json.loads(raw_text)
 
     def _export_mp4_ffmpeg(self, frames: List[Tuple[float, bytes]], out_path: str) -> float:
-        """Xuat danh sach khung hinh JPEG thanh MP4 chuan H.264 de xem truc tiep tren Web/Mobile."""
+        """Export JPEG frames as an H.264 MP4 for playback on the web and mobile devices."""
         if len(frames) < 2:
             return 0.0
 
@@ -191,7 +191,7 @@ class HighlightRecorder:
             result: Dict[str, Any]
             if settings.GEMINI_API_KEY and settings.GEMINI_API_KEY != "YOUR_GEMINI_API_KEY_HERE":
                 result = self._call_gemini_vlm(keyframes)
-                print(f"[Highlight] Gemini VLM ket qua: {result}")
+                print(f"[Highlight] Gemini VLM result: {result}")
             elif force_save_if_no_key:
                 result = {
                     "is_cute": True,
@@ -200,7 +200,7 @@ class HighlightRecorder:
                     "caption": f"A cute moment of {pet_name}",
                 }
             else:
-                print("[Highlight] Bo qua phan tich vi chua dien GEMINI_API_KEY trong .env.")
+                print("[Highlight] Skipping analysis because GEMINI_API_KEY is missing from .env.")
                 return
 
             is_cute = bool(result.get("is_cute", False))
@@ -234,11 +234,11 @@ class HighlightRecorder:
                 thumbnail_filename=thumb_filename,
                 duration_sec=duration,
             )
-            print(f"[Highlight] Da luu clip Vlog: {video_filename} ({duration:.1f}s)")
+            print(f"[Highlight] Saved vlog clip: {video_filename} ({duration:.1f}s)")
             if self._on_highlight_saved:
                 self._on_highlight_saved(record)
 
         except Exception as exc:
-            print(f"[Highlight] Loi khi phan tich/xuat clip: {exc}")
+            print(f"[Highlight] Error analyzing or exporting clip: {exc}")
         finally:
             self._worker_busy = False

@@ -1,14 +1,14 @@
 """
-database.py - Co so du lieu SQLite cho toan bo iPET CARE (Camera + App UX/UI).
-Bang du lieu:
-- pets (kem ho so passport: info_json, health_json, reminders_json, avatar_path)
-- pet_images (cac anh mau + vector embedding Re-ID)
-- zones (vung nguy hiem 'danger' & khu vuc di ve sinh 'litter')
-- zone_events (log vao/ra vung, dem so lan di ve sinh & so lan vao vung cam)
-- alerts (bao dong nguy hiem + trang thai da xac nhan)
-- highlights (clip Vlog 10-15s hanh dong de thuong)
-- kv_store (thong tin chu nuoi owner_profile & cai dat thong bao app_settings)
-- forum_posts, forum_replies, forum_likes (dien dan cuc bo tren Pi)
+database.py - SQLite database for the iPET CARE camera and app.
+Tables:
+- pets (pet profiles with info_json, health_json, reminders_json, avatar_path)
+- pet_images (reference photos and Re-ID embeddings)
+- zones (danger zones 'danger' and litter boxes 'litter')
+- zone_events (entries and exits used to count litter box and danger zone visits)
+- alerts (danger alerts and acknowledgment status)
+- highlights (10-15 second clips of cute moments)
+- kv_store (owner details in owner_profile and notification settings in app_settings)
+- forum_posts, forum_replies, forum_likes (local forum on the Pi)
 """
 import json
 import sqlite3
@@ -125,7 +125,7 @@ def init_db() -> None:
                 );
                 """
             )
-            # Migration an toan neu nang cap tu file db cu
+            # Safely upgrade older database files.
             cols = {r["name"] for r in conn.execute("PRAGMA table_info(pets)").fetchall()}
             if "avatar_path" not in cols:
                 conn.execute("ALTER TABLE pets ADD COLUMN avatar_path TEXT")
@@ -258,7 +258,7 @@ def add_pet_image(pet_id: int, image_path: str, embedding: List[float]) -> int:
                 "INSERT INTO pet_images (pet_id, image_path, embedding_json, created_at) VALUES (?, ?, ?, ?)",
                 (pet_id, image_path, json.dumps(embedding), _now_iso()),
             )
-            # Neu pet chua co avatar, tu dong dung anh dau tien lam avatar
+            # Use the first photo as the avatar if the pet has none.
             conn.execute(
                 "UPDATE pets SET avatar_path=? WHERE id=? AND (avatar_path IS NULL OR avatar_path='')",
                 (image_path, pet_id),
@@ -494,7 +494,7 @@ def get_litter_stats_today() -> List[Dict[str, Any]]:
 
 
 def get_today_summary_by_pet() -> Dict[str, Dict[str, Any]]:
-    """Tong hop luot di ve sinh, luot vao vung nguy hiem, so clip vlog va canh bao chua doc hom nay theo tung ten meo."""
+    """Summarize today's litter box visits, danger zone entries and clips, plus unread alerts for each cat."""
     today_prefix = datetime.now().strftime("%Y-%m-%d")
     summary: Dict[str, Dict[str, Any]] = {}
 

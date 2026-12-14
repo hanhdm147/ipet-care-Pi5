@@ -1,7 +1,7 @@
 """
-camera_source.py - Lop truu tuong nguon video (Dual Input):
-- "picamera": Raspberry Pi Camera Module 3 qua thu vien picamera2 (ho tro Continuous Autofocus).
-- "video": Doc file .mp4 co san (tu dong lap lai khi het video) phuc vu test & demo.
+camera_source.py - Read video from either source.
+- "picamera" uses picamera2 with continuous autofocus on Raspberry Pi Camera Module 3.
+- "video" loops an existing .mp4 file for tests and demos.
 """
 import os
 import time
@@ -48,14 +48,14 @@ class CameraSource:
         self._picam2.configure(config)
         self._picam2.start()
 
-        # Kich hoat lay net tu dong lien tuc cho Camera Module 3 (neu ho tro)
+        # Enable continuous autofocus on Camera Module 3 if supported.
         try:
             self._picam2.set_controls({"AfMode": controls.AfModeEnum.Continuous})
         except Exception:
             pass
 
         time.sleep(0.5)
-        print(f"[CameraSource] Da khoi dong Pi Camera Module 3 ({self.width}x{self.height})")
+        print(f"[CameraSource] Started Pi Camera Module 3 ({self.width}x{self.height})")
 
     def _start_video_file(self) -> None:
         path = settings.VIDEO_PATH
@@ -67,13 +67,13 @@ class CameraSource:
         self._cap = cv2.VideoCapture(path)
         if not self._cap.isOpened():
             raise RuntimeError(f"Could not open video file: {path}")
-        print(f"[CameraSource] Da mo nguon video MP4: {path}")
+        print(f"[CameraSource] Opened MP4 video: {path}")
 
     def read(self) -> Optional[np.ndarray]:
         if not self._opened:
             self.start()
 
-        # Gioi han FPS on dinh de khong qua tai CPU Pi 5
+        # Limit the frame rate to avoid overloading the Pi 5 CPU.
         min_interval = 1.0 / max(1, self.target_fps)
         elapsed = time.time() - self._last_frame_time
         if elapsed < min_interval:
@@ -89,7 +89,7 @@ class CameraSource:
         if self._cap is not None:
             ok, frame = self._cap.read()
             if not ok:
-                # Tu dong tua ve dau khi het video demo
+                # Restart the demo video when it ends.
                 self._cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
                 ok, frame = self._cap.read()
                 if not ok:

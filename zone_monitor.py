@@ -1,11 +1,11 @@
 """
-zone_monitor.py - Giam sat vung nguy hiem (No-Go Zone) & Khu vuc di ve sinh (Litter Box).
-- Su dung cv2.pointPolygonTest voi diem chan meo (bottom-center).
-- Chong nhieu (Debounce) khi vao/ra vung.
-- Bao dong thong minh:
-    1) Vao vung nguy hiem >= 3 lan trong 8 gio (Demo: 3 lan / 2 phut)
-    2) O yen trong vung nguy hiem > 5 phut (Demo: > 10 giay)
-- Tu dong ghi log so lan di ve sinh theo tung con meo.
+zone_monitor.py - Monitor danger zones and litter boxes.
+- Use cv2.pointPolygonTest at the bottom center of each cat's bounding box.
+- Filter out brief changes when a cat enters or leaves a zone.
+- Trigger an alert when a cat meets either condition.
+    1) Enters a danger zone at least 3 times in 8 hours (demo: 3 times in 2 minutes).
+    2) Stays in a danger zone for more than 5 minutes (demo: over 10 seconds).
+- Log litter box visits for each cat.
 """
 import threading
 import time
@@ -42,7 +42,7 @@ class ZoneMonitor:
             self._zones = zones
             valid_ids = {z["id"] for z in zones}
             self._states = {k: v for k, v in self._states.items() if k[1] in valid_ids}
-        print(f"[ZoneMonitor] Da nap {len(zones)} vung giam sat tu SQLite.")
+        print(f"[ZoneMonitor] Loaded {len(zones)} monitored zones from SQLite.")
 
     def get_zones(self) -> List[Dict[str, Any]]:
         with self._lock:
@@ -71,8 +71,8 @@ class ZoneMonitor:
         frame_h: int,
     ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
         """
-        Cap nhat trang thai tat ca vung dua tren danh sach meo phat hien duoc trong frame.
-        Tra ve: (danh_sach_alerts_moi, danh_sach_zone_events_moi)
+        Update all zones based on the cats detected in this frame.
+        Return a pair of lists containing new alerts and new zone events.
         """
         now = time.time()
         new_alerts: List[Dict[str, Any]] = []
@@ -130,7 +130,7 @@ class ZoneMonitor:
                                 "action": "enter",
                             }
                         )
-                        print(f"[ZoneMonitor] {pet_name} VAO vung '{zone['name']}' ({zone['zone_type']})")
+                        print(f"[ZoneMonitor] {pet_name} entered zone '{zone['name']}' ({zone['zone_type']})")
 
                         if zone["zone_type"] == "danger":
                             recent_cnt = db.count_recent_zone_entries(
@@ -200,8 +200,8 @@ class ZoneMonitor:
                                 }
                             )
                         print(
-                            f"[ZoneMonitor] {pet_name} RA khoi vung '{zone['name']}' "
-                            f"(thoi luong: {duration:.1f}s)"
+                            f"[ZoneMonitor] {pet_name} left zone '{zone['name']}' "
+                            f"(duration: {duration:.1f}s)"
                         )
                         state.in_zone_confirmed = False
                         state.confirmed_enter_ts = None
@@ -212,7 +212,7 @@ class ZoneMonitor:
         return new_alerts, new_events
 
     def draw_zones(self, frame_bgr: np.ndarray) -> np.ndarray:
-        """Ve cac da giac vung nguy hiem (Do) va vung ve sinh (Xanh duong) len khung hinh."""
+        """Draw danger zones in red and litter boxes in blue on the frame."""
         h, w = frame_bgr.shape[:2]
         overlay = frame_bgr.copy()
         zones = self.get_zones()
@@ -228,7 +228,7 @@ class ZoneMonitor:
             cv2.fillPoly(overlay, [pts], color)
             cv2.polylines(frame_bgr, [pts], isClosed=True, color=color, thickness=2)
 
-            label = f"[{'CAM' if z['zone_type'] == 'danger' else 'VS'}] {z['name']}"
+            label = f"[{'Danger' if z['zone_type'] == 'danger' else 'Litter'}] {z['name']}"
             lx, ly = int(pts[0][0]), max(20, int(pts[0][1]) - 8)
             cv2.putText(
                 frame_bgr,
@@ -245,7 +245,7 @@ class ZoneMonitor:
         return frame_bgr
 
     def get_active_zone_status(self) -> Dict[str, List[Dict[str, Any]]]:
-        """Tra ve danh sach cac vung ma tung con meo dang o ben trong ngay luc nay."""
+        """List the zones each cat is currently in."""
         now = time.time()
         zones_by_id = {z["id"]: z for z in self.get_zones()}
         active: Dict[str, List[Dict[str, Any]]] = {}

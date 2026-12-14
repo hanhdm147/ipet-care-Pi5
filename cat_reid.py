@@ -1,7 +1,7 @@
 """
-cat_reid.py - Phat hien meo (YOLO11n/YOLOv8n) & Nhan dien dung tung con meo (Multi-Cat Re-ID).
-Ket hop vector dac trung MobileNetV3-Small + Bieu do mau HSV de phan biet ro tung con meo
-tren CPU Raspberry Pi 5 ma khong can huan luyen lai mo hinh.
+cat_reid.py - Detect cats with YOLO11n or YOLOv8n and identify each cat.
+Combine MobileNetV3-Small features with HSV color histograms to tell cats apart
+on the Raspberry Pi 5 CPU without retraining the model.
 """
 import threading
 from typing import Any, Dict, List, Tuple
@@ -24,27 +24,27 @@ class CatReIDEngine:
         self.reload_gallery()
 
     def _load_models(self) -> None:
-        # 1. Tai YOLO de loc rieng class 'cat' (COCO class 15)
+        # 1. Load YOLO to detect only cats (COCO class 15).
         from ultralytics import YOLO
 
-        print(f"[CatReID] Dang tai mo hinh YOLO: {settings.YOLO_MODEL} ...")
+        print(f"[CatReID] Loading YOLO model: {settings.YOLO_MODEL} ...")
         self._yolo = YOLO(settings.YOLO_MODEL)
 
-        # 2. Tai MobileNetV3-Small nhe cho trich xuat dac trung Re-ID
+        # 2. Load MobileNetV3-Small to extract features for Re-ID.
         try:
             import torch
             import torchvision.models as models
 
-            torch.set_num_threads(2)  # Giu CPU Pi 5 mat me, khong gianh luong voi Web Server
+            torch.set_num_threads(2)  # Keep the Pi 5 CPU cool and leave threads for the web server.
             weights = models.MobileNet_V3_Small_Weights.DEFAULT
             backbone = models.mobilenet_v3_small(weights=weights)
             backbone.classifier = torch.nn.Identity()
             backbone.eval()
             self._embedder = backbone
             self._embedder_preprocess = weights.transforms()
-            print("[CatReID] Da tai xong MobileNetV3-Small cho Re-ID.")
+            print("[CatReID] Loaded MobileNetV3-Small for Re-ID.")
         except Exception as exc:
-            print(f"[CatReID] Canh bao: Khong tai duoc MobileNetV3 ({exc}). Chuyen sang che do HSV Histogram.")
+            print(f"[CatReID] Warning: Could not load MobileNetV3 ({exc}). Switching to HSV histograms.")
             self._embedder = None
 
     def reload_gallery(self) -> None:
@@ -58,10 +58,10 @@ class CatReIDEngine:
             gallery.append({"pet_id": r["pet_id"], "pet_name": r["pet_name"], "vec": vec})
         with self._lock:
             self._gallery = gallery
-        print(f"[CatReID] Da nap {len(gallery)} mau anh thu cung tu SQLite.")
+        print(f"[CatReID] Loaded {len(gallery)} pet photos from SQLite.")
 
     def _hsv_descriptor(self, crop_bgr: np.ndarray) -> np.ndarray:
-        """Trich xuat dac trung mau long meo bang bieu do HSV."""
+        """Use an HSV histogram to describe the cat's fur color."""
         resized = cv2.resize(crop_bgr, (128, 128))
         hsv = cv2.cvtColor(resized, cv2.COLOR_BGR2HSV)
         hist = cv2.calcHist([hsv], [0, 1, 2], None, [8, 6, 4], [0, 180, 0, 256, 0, 256])
@@ -70,7 +70,7 @@ class CatReIDEngine:
         return vec / norm if norm > 0 else vec
 
     def compute_embedding(self, crop_bgr: np.ndarray) -> List[float]:
-        """Ket hop embedding hinh thai (MobileNetV3) + mau long (HSV) thanh 1 vector chuan hoa."""
+        """Combine body shape (MobileNetV3) and fur color (HSV) in one normalized vector."""
         hsv_vec = self._hsv_descriptor(crop_bgr)
 
         if self._embedder is not None and self._embedder_preprocess is not None:
@@ -86,7 +86,7 @@ class CatReIDEngine:
             if deep_norm > 0:
                 deep_vec = deep_vec / deep_norm
 
-            # Ghep trong so: 75% dac trung sau + 25% mau sac long
+            # Weight model features at 75% and fur color at 25%.
             combined = np.concatenate([deep_vec * 0.75, hsv_vec * 0.25])
         else:
             combined = hsv_vec
@@ -98,9 +98,9 @@ class CatReIDEngine:
 
     def extract_embedding_from_uploaded_photo(self, img_bgr: np.ndarray) -> Tuple[List[float], bool]:
         """
-        Dung khi chu tai anh meo len Web App:
-        Tu dong cat vung chua con meo (neu YOLO phat hien) de loai bo nen phong,
-        sau do tinh vector embedding.
+        Process a cat photo uploaded through the web app.
+        If YOLO detects a cat, crop the photo to remove the background,
+        then compute the embedding.
         """
         h, w = img_bgr.shape[:2]
         crop = img_bgr
@@ -127,7 +127,7 @@ class CatReIDEngine:
         return self.compute_embedding(crop), detected_cat
 
     def match_pet(self, crop_bgr: np.ndarray) -> Tuple[str, float]:
-        """So khop Cosine Similarity voi thu vien anh mau."""
+        """Compare the embedding with reference photos using cosine similarity."""
         with self._lock:
             gallery = list(self._gallery)
 
@@ -155,8 +155,8 @@ class CatReIDEngine:
 
     def detect_and_identify(self, frame_bgr: np.ndarray) -> List[Dict[str, Any]]:
         """
-        Phat hien tat ca meo trong frame va gan ten tung con.
-        Tra ve: [{"bbox": [x1,y1,x2,y2], "conf": float, "pet_name": str, "reid_score": float}]
+        Detect all cats in the frame and assign each one a name.
+        Returns: [{"bbox": [x1,y1,x2,y2], "conf": float, "pet_name": str, "reid_score": float}]
         """
         h, w = frame_bgr.shape[:2]
         results = self._yolo.predict(

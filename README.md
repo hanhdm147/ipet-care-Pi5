@@ -24,7 +24,7 @@ iPET CARE runs three AI models on the edge device and in the cloud:
 |---|---|---|
 | Cat detection | YOLO11n (Ultralytics) | Finds every cat in the frame, every 2 frames, on the Pi 5 CPU |
 | Multi-cat re-identification | MobileNetV3-Small features + colour histograms | Tells individual cats apart and gives each one its name (similarity threshold 0.62) |
-| Highlight selection | Google Gemini 2.5 Flash (vision) | Looks at short buffered scenes and keeps only the interesting 10–15 s clips |
+| Highlight selection | Google Gemini 3.5 Flash-Lite (vision) | Looks at short buffered scenes and keeps only the interesting 10–15 s clips |
 
 How it connects to the course (AIoT Product Development):
 
@@ -152,7 +152,7 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 | `VIDEO_PATH` | `data/videos/sample_cat.mp4` | MP4 used when `VIDEO_SOURCE=video` |
 | `DEMO_MODE` | `True` | Short thresholds for class demos (3 visits in 2 min, still for 10 s) instead of real ones (3 visits in 8 h, still for 5 min) |
 | `GEMINI_API_KEY` | placeholder | Google Gemini key for highlight clips |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model name |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Gemini model name |
 | `FRAME_WIDTH` / `FRAME_HEIGHT` | `640` / `480` | Processing resolution |
 | `TARGET_FPS` | `12` | Frame rate limit |
 | `YOLO_MODEL` | `yolo11n.pt` | YOLO weights (downloaded automatically) |

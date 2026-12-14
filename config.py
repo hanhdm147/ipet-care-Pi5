@@ -1,6 +1,6 @@
 """
-config.py - Cau hinh tap trung cho he thong iPET CARE tren Raspberry Pi 5.
-Ho tro chuyen doi linh hoat giua Camera Module 3 <-> File MP4 va Real Mode <-> Demo Mode.
+config.py - Central settings for iPET CARE on Raspberry Pi 5.
+Switch between Camera Module 3 and MP4 input, and between real and demo modes.
 """
 import os
 from pathlib import Path
@@ -38,12 +38,12 @@ class Settings:
 
         self.YOLO_MODEL: str = os.getenv("YOLO_MODEL", "yolo11n.pt")
         self.YOLO_CONF: float = float(os.getenv("YOLO_CONF", "0.40"))
-        self.CAT_CLASS_ID: int = 15  # COCO class ID cho "cat"
+        self.CAT_CLASS_ID: int = 15  # COCO class ID for "cat"
         self.REID_THRESHOLD: float = float(os.getenv("REID_THRESHOLD", "0.62"))
         self.DETECT_EVERY_N_FRAMES: int = int(os.getenv("DETECT_EVERY_N_FRAMES", "2"))
 
         self.GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
-        self.GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+        self.GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
         self.HIGHLIGHT_BUFFER_SEC: int = 14
         self.HIGHLIGHT_KEYFRAMES: int = 4
         self.HIGHLIGHT_MIN_CONF: float = 0.65
@@ -57,12 +57,12 @@ class Settings:
 
     @property
     def danger_window_sec(self) -> int:
-        # Real: 8 gio | Demo: 2 phut
+        # Real: 8 hours | Demo: 2 minutes
         return 120 if self.DEMO_MODE else 8 * 3600
 
     @property
     def danger_dwell_limit_sec(self) -> int:
-        # Real: 5 phut | Demo: 10 giay
+        # Real: 5 minutes | Demo: 10 seconds
         return 10 if self.DEMO_MODE else 5 * 60
 
     @property

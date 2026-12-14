@@ -1,6 +1,6 @@
 """
-main.py - Backend FastAPI + WebSocket + AI Camera Pipeline cho iPET CARE (Raspberry Pi 5).
-Phuc vu truc tiep giao dien mobile-first iPET CARE App (static/index.html) tai http://<IP_PI>:8000
+main.py - FastAPI backend, WebSocket and AI camera pipeline for iPET CARE on Raspberry Pi 5.
+Serve the mobile-first iPET CARE app (static/index.html) at http://<IP_PI>:8000
 """
 import asyncio
 import json
@@ -119,7 +119,7 @@ class PetCareEngine:
             self.camera.start()
         except Exception as exc:
             self._error_message = str(exc)
-            print(f"[Engine] LOI khoi dong camera: {exc}")
+            print(f"[Engine] Could not start camera: {exc}")
             return
 
         frame_idx = 0
