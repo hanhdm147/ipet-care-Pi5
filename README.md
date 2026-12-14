@@ -54,8 +54,8 @@ flowchart LR
 | Today page on the phone | ![Today page](docs/images/app_today.png) |
 | Live view with YOLO boxes and cat names | ![Live view](docs/images/live_detection.png) |
 | Drawing a danger zone / litter zone | ![Zones](docs/images/zones.png) |
-| Full-screen danger alarm on the phone | ![Alarm](docs/images/alarm.png) |
-| Highlight clips | ![Clips](docs/images/highlights.png) |
+| Full-screen danger alarm on the phone | ![Alarm](docs/images/alarm_en.png) |
+| Highlight clips | ![Clips](docs/images/highlights_en.png) |
 | Final presentation | [iPET_CARE_Presentation.pptx](docs/iPET_CARE_Presentation.pptx) |
 | Browser-only demo | [docs/index.html](docs/index.html) (GitHub Pages: PAGES_LINK_HERE) |
 
