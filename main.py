@@ -370,7 +370,7 @@ async def api_create_pet(
     files: List[UploadFile] = File(default=[]),
 ):
     if not name.strip():
-        raise HTTPException(status_code=400, detail="Tên thú cưng không được để trống.")
+        raise HTTPException(status_code=400, detail="Pet name cannot be empty.")
     try:
         info = json.loads(info_json) if info_json else {"species": "cat"}
     except Exception:
@@ -416,7 +416,7 @@ async def api_add_pet_photos(
 ):
     pet = db.get_pet(pet_id)
     if not pet:
-        raise HTTPException(status_code=404, detail="Không tìm thấy thú cưng.")
+        raise HTTPException(status_code=404, detail="Pet not found.")
 
     saved_count = 0
     detected_count = 0
@@ -437,7 +437,7 @@ async def api_add_pet_photos(
             detected_count += 1
 
     if saved_count == 0:
-        raise HTTPException(status_code=400, detail="Không đọc được ảnh hợp lệ.")
+        raise HTTPException(status_code=400, detail="Could not read any valid images.")
 
     engine.reid.reload_gallery()
     return {
@@ -457,7 +457,7 @@ async def api_update_pet(pet_id: int, body: PetUpdate):
         reminders=body.reminders,
     )
     if not updated:
-        raise HTTPException(status_code=404, detail="Không tìm thấy thú cưng.")
+        raise HTTPException(status_code=404, detail="Pet not found.")
     engine.reid.reload_gallery()
     return updated
 
@@ -483,9 +483,9 @@ async def api_list_zones():
 @app.post("/api/zones")
 async def api_create_zone(body: ZoneCreate):
     if body.zone_type not in ("danger", "litter"):
-        raise HTTPException(status_code=400, detail="zone_type phải là 'danger' hoặc 'litter'.")
+        raise HTTPException(status_code=400, detail="zone_type must be 'danger' or 'litter'.")
     if len(body.points) < 3:
-        raise HTTPException(status_code=400, detail="Đa giác cần tối thiểu 3 điểm.")
+        raise HTTPException(status_code=400, detail="A polygon needs at least 3 points.")
 
     zone = db.create_zone(body.name, body.zone_type, body.points)
     engine.zone_monitor.reload_zones()
@@ -587,7 +587,7 @@ async def api_create_forum_post(
         media.append({"url": f"/media/forum/{fn}", "type": mtype})
 
     if not text.strip() and not media:
-        raise HTTPException(status_code=400, detail="Bài viết cần có nội dung hoặc ảnh/video.")
+        raise HTTPException(status_code=400, detail="Add text, a photo or a video to your post.")
 
     return db.create_forum_post(
         author=author.strip() or "Pet Owner",
@@ -606,7 +606,7 @@ async def api_like_forum_post(post_id: int):
 @app.post("/api/forum/posts/{post_id}/replies")
 async def api_reply_forum_post(post_id: int, body: ForumReplyCreate):
     if not body.text.strip():
-        raise HTTPException(status_code=400, detail="Nội dung phản hồi không được trống.")
+        raise HTTPException(status_code=400, detail="Reply cannot be empty.")
     return db.add_forum_reply(post_id, body.author.strip() or "Pet Owner", body.text.strip())
 
 

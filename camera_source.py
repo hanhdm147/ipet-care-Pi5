@@ -37,8 +37,8 @@ class CameraSource:
             from libcamera import controls
         except ImportError as exc:
             raise RuntimeError(
-                "Khong tim thay 'picamera2'. Hay chac chan ban da tao venv voi co "
-                "'--system-site-packages' tren Raspberry Pi OS, hoac doi VIDEO_SOURCE=video trong .env."
+                "Could not find 'picamera2'. On Raspberry Pi OS, create the virtual environment with "
+                "'--system-site-packages' or set VIDEO_SOURCE=video in .env."
             ) from exc
 
         self._picam2 = Picamera2()
@@ -61,12 +61,12 @@ class CameraSource:
         path = settings.VIDEO_PATH
         if not os.path.exists(path):
             raise FileNotFoundError(
-                f"Khong tim thay file video demo tai: {path}. "
-                "Hay chep 1 file .mp4 vao thu muc data/videos/ va cap nhat VIDEO_PATH trong .env."
+                f"Demo video not found at {path}. "
+                "Copy an .mp4 file to data/videos/ and update VIDEO_PATH in .env."
             )
         self._cap = cv2.VideoCapture(path)
         if not self._cap.isOpened():
-            raise RuntimeError(f"Khong the mo file video: {path}")
+            raise RuntimeError(f"Could not open video file: {path}")
         print(f"[CameraSource] Da mo nguon video MP4: {path}")
 
     def read(self) -> Optional[np.ndarray]:

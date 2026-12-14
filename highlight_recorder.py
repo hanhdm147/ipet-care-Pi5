@@ -21,11 +21,11 @@ import database as db
 
 
 CUTE_ACTION_LABELS = {
-    "curling_up": "Cuộn mình ngủ",
-    "stretching": "Duỗi mình",
-    "paw_licking": "Liếm tay / chân",
-    "grooming": "Tự chải lông",
-    "playing": "Chơi đùa đáng yêu",
+    "curling_up": "Curling up to sleep",
+    "stretching": "Stretching",
+    "paw_licking": "Licking paws",
+    "grooming": "Grooming",
+    "playing": "Playing",
 }
 
 
@@ -78,13 +78,13 @@ class HighlightRecorder:
     ) -> Dict[str, Any]:
         """Kich hoat luong nen phan tich Ring Buffer hien tai."""
         if self._worker_busy:
-            return {"started": False, "message": "Đang phân tích clip trước đó, vui lòng chờ vài giây."}
+            return {"started": False, "message": "Analysing the previous clip, please wait a few seconds."}
 
         with self._buf_lock:
             snapshot = list(self._buffer)
 
         if len(snapshot) < max(15, settings.TARGET_FPS * 3):
-            return {"started": False, "message": "Bộ đệm chưa đủ video (cần ít nhất 3 giây)."}
+            return {"started": False, "message": "Not enough video in the buffer yet (need at least 3 seconds)."}
 
         self._worker_busy = True
         self._last_analyze_ts = time.time()
@@ -96,12 +96,12 @@ class HighlightRecorder:
             daemon=True,
         )
         t.start()
-        return {"started": True, "message": f"Đang gửi {settings.HIGHLIGHT_KEYFRAMES} khung hình cho AI phân tích..."}
+        return {"started": True, "message": f"Sending {settings.HIGHLIGHT_KEYFRAMES} frames to the AI for analysis..."}
 
     def _call_gemini_vlm(self, keyframe_jpegs: List[bytes]) -> Dict[str, Any]:
         api_key = settings.GEMINI_API_KEY
         if not api_key or api_key == "YOUR_GEMINI_API_KEY_HERE":
-            raise RuntimeError("Chua cau hinh GEMINI_API_KEY trong file .env")
+            raise RuntimeError("Set GEMINI_API_KEY in the .env file.")
 
         from google import genai
         from google.genai import types
@@ -110,11 +110,11 @@ class HighlightRecorder:
         prompt = (
             "You are analyzing consecutive keyframes from a home pet camera watching a cat. "
             "Determine if the cat is performing a cute vlog-worthy behavior: "
-            "'curling_up' (cuon minh), 'stretching' (duoi minh), 'paw_licking' (liem tay/chan), "
-            "'grooming' (chai long), or 'playing' (choi dua). "
+            "'curling_up' (curling up to sleep), 'stretching' (stretching), 'paw_licking' (licking paws), "
+            "'grooming' (grooming), or 'playing' (playing). "
             "Respond ONLY with valid JSON in this exact format, no markdown:\n"
             '{"is_cute": true/false, "action": "curling_up|stretching|paw_licking|grooming|playing|none", '
-            '"confidence": 0.0-1.0, "caption": "1 short cute Vietnamese vlog caption under 12 words"}'
+            '"confidence": 0.0-1.0, "caption": "1 short cute English vlog caption under 12 words"}'
         )
 
         contents: List[Any] = [prompt]
@@ -169,7 +169,7 @@ class HighlightRecorder:
             proc.stdin.close()
             _, stderr = proc.communicate(timeout=45)
             if proc.returncode != 0:
-                raise RuntimeError(f"FFmpeg loi (code {proc.returncode}): {stderr.decode(errors='ignore')[-300:]}")
+                raise RuntimeError(f"FFmpeg error (code {proc.returncode}): {stderr.decode(errors='ignore')[-300:]}")
         finally:
             if proc.poll() is None:
                 proc.kill()
@@ -197,7 +197,7 @@ class HighlightRecorder:
                     "is_cute": True,
                     "action": "playing",
                     "confidence": 0.99,
-                    "caption": f"Khoảnh khắc dễ thương của {pet_name} (Demo Offline)",
+                    "caption": f"A cute moment of {pet_name}",
                 }
             else:
                 print("[Highlight] Bo qua phan tich vi chua dien GEMINI_API_KEY trong .env.")
@@ -212,7 +212,7 @@ class HighlightRecorder:
                 return
 
             if not caption:
-                caption = f"{pet_name} đang {CUTE_ACTION_LABELS.get(action, action).lower()}!"
+                caption = f"{pet_name} is {CUTE_ACTION_LABELS.get(action, action).lower()}!"
 
             stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
             safe_pet = "".join(c if c.isalnum() else "_" for c in pet_name)

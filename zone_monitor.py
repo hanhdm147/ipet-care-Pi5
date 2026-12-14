@@ -139,10 +139,10 @@ class ZoneMonitor:
                                 window_sec=settings.danger_window_sec,
                             )
                             if recent_cnt >= settings.danger_visit_limit:
-                                window_label = "2 phút (Demo)" if settings.DEMO_MODE else "8 giờ"
+                                window_label = "2 minutes (demo)" if settings.DEMO_MODE else "8 hours"
                                 msg = (
-                                    f"CẢNH BÁO NGUY HIỂM: {pet_name} đã đi vào '{zone['name']}' "
-                                    f"{recent_cnt} lần trong {window_label}!"
+                                    f"DANGER ALERT: {pet_name} entered '{zone['name']}' "
+                                    f"{recent_cnt} times in {window_label}!"
                                 )
                                 alert = db.create_alert(
                                     pet_name=pet_name,
@@ -161,13 +161,13 @@ class ZoneMonitor:
                         if dwell_sec >= settings.danger_dwell_limit_sec:
                             state.dwell_alarm_sent = True
                             limit_label = (
-                                f"{settings.danger_dwell_limit_sec} giây (Demo)"
+                                f"{settings.danger_dwell_limit_sec} seconds (demo)"
                                 if settings.DEMO_MODE
-                                else "5 phút"
+                                else "5 minutes"
                             )
                             msg = (
-                                f"CẢNH BÁO KHẨN: {pet_name} ở trong vùng nguy hiểm '{zone['name']}' "
-                                f"quá {limit_label} không rời đi!"
+                                f"URGENT ALERT: {pet_name} has stayed in the danger zone '{zone['name']}' "
+                                f"for more than {limit_label}!"
                             )
                             alert = db.create_alert(
                                 pet_name=pet_name,
