@@ -1,4 +1,18 @@
 # iPET CARE
+## Course information
+- Course number: BA5077
+- Course name: AIoT產品發展實作 AIoT Product Development
+- Instructors: 劉書銘, 陳炫碩
+- Group: Group 5
+- Presentation: [docs/iPET_CARE_Presentation.pptx](docs/iPET_CARE_Presentation.pptx)
+
+| Student ID | Name |
+|---|---|
+| 115481602 | Huynh Dang Minh Han 黃鄧明欣 |
+| 115481603 | Le Thi Thuy Duong 黎氏垂楊 |
+| 115481605 | Nguyen Hoang Linh 阮皇伶 |
+| 115481601 | Arjun 安亞駿 |
+| 113401504 | Melissa 孫翊馨 |
 
 iPET CARE is an AIoT pet-care camera built on a Raspberry Pi 5 with Camera Module 3. The Pi detects cats with YOLO, tells individual cats apart (multi-cat re-identification with MobileNetV3 + colour histograms), watches "no-go" danger zones and litter-box zones that the owner draws on the live image, raises a full-screen alarm on the owner's phone, and saves short 10–15 s highlight clips chosen by Gemini Vision. The owner uses a mobile-first web app (Today, Pets, Live, Forum, Alerts, Account) served directly by the Pi.
 
