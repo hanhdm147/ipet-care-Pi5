@@ -5,6 +5,7 @@
 - Instructors: 劉書銘, 陳炫碩
 - Group: Group 5
 - Presentation: [docs/iPET_CARE_Presentation.pptx](docs/iPET_CARE_Presentation.pptx)
+- Demo video (1 min): [Watch on Google Drive](https://drive.google.com/file/d/1ImCCtu_eF0DbIuE-kft3LVuN6iPGZf40/view?usp=sharing)
 
 | Student ID | Name |
 |---|---|
@@ -51,6 +52,7 @@ flowchart LR
 
 | What | Proof |
 |---|---|
+| Demo video (1 min, real Raspberry Pi 5 + phone app) | [Watch on Google Drive](https://drive.google.com/file/d/1ImCCtu_eF0DbIuE-kft3LVuN6iPGZf40/view?usp=sharing) |
 | Today page on the phone | ![Today page](docs/images/app_today.png) |
 | Live view with YOLO boxes and cat names | ![Live view](docs/images/live_detection.png) |
 | Drawing a danger zone / litter zone | ![Zones](docs/images/zones.png) |
