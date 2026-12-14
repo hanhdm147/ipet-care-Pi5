@@ -285,25 +285,15 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;li
 /* responsive */
 @media (max-width:359px){h2{font-size:1.6rem}.logo{font-size:1.25rem}.clips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-height:520px) and (orientation:landscape){header .wrap{padding-block:6px}nav button{min-height:48px}nav button i{height:24px}body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}.toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
-@media (min-width:900px){
-body{padding-left:260px;padding-bottom:32px}
-.wrap{max-width:680px}
-header .logo{visibility:hidden}
-nav{top:0;right:auto;width:260px;border-top:0;border-radius:0;box-shadow:none;border-right:1px solid var(--rez-sidebar-2);overflow-y:auto}
-nav .wrap{display:flex;flex-direction:column;justify-content:flex-start;gap:4px;max-width:none;padding:16px 14px}
-nav .navbrand{display:flex;align-items:center;gap:10px;color:#fff;font-size:1.45rem;padding:4px 8px 18px;margin-bottom:8px;border-bottom:1px solid var(--rez-sidebar-2)}
-nav .navbrand i{width:34px;height:34px;border-radius:11px;background:var(--rez-lime);color:var(--rez-on-lime);font-style:normal;font-size:16px}
-nav button{flex-direction:row;justify-content:flex-start;gap:10px;min-height:44px;padding:0 10px;font-size:.88rem;border-radius:6px;text-align:left}
-nav button::before{display:none}
-nav button i{width:28px;height:28px;border-radius:8px;font-size:15px}
-nav button.on{background:rgba(180,241,5,.06);box-shadow:inset 3px 0 var(--rez-lime)}
-nav button.on i{background:var(--rez-lime-soft);color:var(--rez-lime)}
-nav .badge{position:static;margin-left:auto;box-shadow:none}
-.toast{left:calc(50% + 130px);bottom:28px}
-.banner{left:calc(50% + 130px)}
-.sheet{align-items:center}
-.sheet>div{border-radius:20px;border-bottom:1px solid var(--rez-border-soft);max-height:86vh;padding-bottom:24px}
-.sheet>div::before{display:none}}
+@media (min-width:600px){
+body{max-width:430px;min-height:100vh;margin:0 auto;box-shadow:0 0 32px rgba(5,28,18,.15)}
+header .logo{visibility:visible}
+nav{position:fixed;bottom:0;left:50%;right:auto;transform:translateX(-50%);width:min(430px,100%)}
+nav .navbrand{display:none}
+.toast{max-width:398px}
+.banner{max-width:410px}
+.sheet,#alarmModal{max-width:430px;margin-inline:auto}
+}
 
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

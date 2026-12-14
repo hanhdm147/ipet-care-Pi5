@@ -49,17 +49,13 @@ flowchart LR
 
 ## Evidence
 
-> Upload screenshots and photos to `docs/images/` with these file names, or change the paths below.
-
 | What | Proof |
 |---|---|
 | Today page on the phone | ![Today page](docs/images/app_today.png) |
 | Live view with YOLO boxes and cat names | ![Live view](docs/images/live_detection.png) |
 | Drawing a danger zone / litter zone | ![Zones](docs/images/zones.png) |
 | Full-screen danger alarm on the phone (alarm screen triggered manually for this screenshot) | ![Alarm](docs/images/alarm.png) |
-| Highlight clips chosen by Gemini | ![Clips](docs/images/highlights.png) |
-| Raspberry Pi 5 + Camera Module 3 setup | ![Device](docs/images/device.jpg) |
-| Demo video | [Watch the demo](VIDEO_LINK_HERE) |
+| Highlight clips (test clip saved manually, Gemini key not used) | ![Clips](docs/images/highlights.png) |
 | Final presentation | [iPET_CARE_Presentation.pptx](docs/iPET_CARE_Presentation.pptx) |
 | Browser-only demo | [docs/index.html](docs/index.html) (GitHub Pages: PAGES_LINK_HERE) |
 
