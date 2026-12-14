@@ -1,6 +1,36 @@
 # iPET CARE
+## Course information
+- Course number: BA5077
+- Course name: AIoT產品發展實作 AIoT Product Development
+- Instructors: 劉書銘, 陳炫碩
+- Group: Group 5
+- Presentation: [docs/iPET_CARE_Presentation.pptx](docs/iPET_CARE_Presentation.pptx)
+
+| Student ID | Name |
+|---|---|
+| 115481602 | Huynh Dang Minh Han 黃鄧明欣 |
+| 115481603 | Le Thi Thuy Duong 黎氏垂楊 |
+| 115481605 | Nguyen Hoang Linh 阮皇伶 |
+| 115481601 | Arjun 安亞駿 |
+| 113401504 | Melissa 孫翊馨 |
 
 iPET CARE is an AIoT pet-care camera built on a Raspberry Pi 5 with Camera Module 3. The Pi detects cats with YOLO, tells individual cats apart (multi-cat re-identification with MobileNetV3 + colour histograms), watches "no-go" danger zones and litter-box zones that the owner draws on the live image, raises a full-screen alarm on the owner's phone, and saves short 10–15 s highlight clips chosen by Gemini Vision. The owner uses a mobile-first web app (Today, Pets, Live, Forum, Alerts, Account) served directly by the Pi.
+
+## AI relevance and link to the course
+
+iPET CARE runs three AI models on the edge device and in the cloud:
+
+| AI part | Model | What it does |
+|---|---|---|
+| Cat detection | YOLO11n (Ultralytics) | Finds every cat in the frame, every 2 frames, on the Pi 5 CPU |
+| Multi-cat re-identification | MobileNetV3-Small features + colour histograms | Tells individual cats apart and gives each one its name (similarity threshold 0.62) |
+| Highlight selection | Google Gemini 2.5 Flash (vision) | Looks at short buffered scenes and keeps only the interesting 10–15 s clips |
+
+How it connects to the course (AIoT Product Development):
+
+- **AI + IoT on one device:** the camera (sensor), the AI models and the web server all run on a Raspberry Pi 5, and the owner gets alarms on the phone in real time (WebSocket).
+- **Edge AI vs. cloud AI:** detection and Re-ID run locally for speed and privacy; only selected scenes are sent to Gemini.
+- **Product thinking:** we started from a real owner problem (cats entering dangerous places, litter-box health) and built a mobile-first app with Today, Pets, Live, Forum, Alerts and Account pages.
 
 ## Architecture
 
@@ -16,6 +46,22 @@ flowchart LR
     ZONE -- "WebSocket /ws alarms" --> API
     API -- "static/index.html, /api/*, /video_feed (MJPEG)" --> UI["Web app on phone / laptop"]
 ```
+
+## Evidence
+
+> Upload screenshots and photos to `docs/images/` with these file names, or change the paths below.
+
+| What | Proof |
+|---|---|
+| Today page on the phone | ![Today page](docs/images/app_today.png) |
+| Live view with YOLO boxes and cat names | ![Live view](docs/images/live_detection.png) |
+| Drawing a danger zone / litter zone | ![Zones](docs/images/zones.png) |
+| Full-screen danger alarm on the phone | ![Alarm](docs/images/alarm.png) |
+| Highlight clips chosen by Gemini | ![Clips](docs/images/highlights.png) |
+| Raspberry Pi 5 + Camera Module 3 setup | ![Device](docs/images/device.jpg) |
+| Demo video | [Watch the demo](VIDEO_LINK_HERE) |
+| Final presentation | [iPET_CARE_Presentation.pptx](docs/iPET_CARE_Presentation.pptx) |
+| Browser-only demo | [docs/index.html](docs/index.html) (GitHub Pages: PAGES_LINK_HERE) |
 
 ## Quick demo (no hardware)
 
@@ -59,25 +105,46 @@ Open http://localhost:8000. The live camera, Re-ID and zone alarms need the Pi c
 
 ## Run on Raspberry Pi 5
 
-Target: Raspberry Pi 5 with Raspberry Pi OS (Bookworm, 64-bit) and Camera Module 3.
+You need: Raspberry Pi 5 with Raspberry Pi OS (Bookworm, 64-bit), Camera Module 3, internet, and a Gemini API key (free at https://aistudio.google.com/apikey).
 
+**Step 1. Connect the camera.** Turn off the Pi, connect Camera Module 3 to the CAM port, then turn the Pi on. Check it with:
 ```bash
-git clone https://github.com/<user>/<repo>.git ipet-care
+rpicam-hello --list-cameras
+```
+
+**Step 2. Download the code.**
+```bash
+git clone https://github.com/hanhdm147/ipet-care-Pi5.git ipet-care
 cd ipet-care
+```
+
+**Step 3. Install everything.** The script installs ffmpeg, picamera2 and the Python packages, creates `venv` and copies `.env.example` to `.env`. It takes about 10–20 minutes.
+```bash
 chmod +x scripts/setup_pi5.sh
-./scripts/setup_pi5.sh          # apt: ffmpeg python3-venv python3-picamera2 libopenblas-dev; venv; pip; creates .env
-nano .env                       # set GEMINI_API_KEY, keep VIDEO_SOURCE=picamera
+./scripts/setup_pi5.sh
+```
+
+**Step 4. Add your Gemini key.** Open `.env`, replace `YOUR_GEMINI_API_KEY_HERE` with your key, keep `VIDEO_SOURCE=picamera`, then save (Ctrl+O, Enter, Ctrl+X).
+```bash
+nano .env
+```
+
+**Step 5. Test (optional).**
+```bash
 source venv/bin/activate
-python scripts/test_camera.py   # optional: saves test_snapshot.jpg
-python scripts/test_gemini.py   # optional: checks the Gemini key
+python scripts/test_camera.py   # saves test_snapshot.jpg
+python scripts/test_gemini.py   # checks the Gemini key
+```
+
+**Step 6. Start the app.** The first run downloads the YOLO and MobileNetV3 models.
+```bash
+source venv/bin/activate
 python main.py
 ```
 
-The virtual environment must be created with `--system-site-packages` (the setup script does this) so that the apt package `python3-picamera2` is visible.
+**Step 7. Open the app.** Find the Pi's IP with `hostname -I`. On a phone or laptop on the same Wi-Fi, open `http://<pi-ip>:8000`. Tap "Alarm sound" once so the browser can play the alarm.
 
-From a phone or laptop on the same Wi-Fi, open `http://<pi-ip>:8000` (find the IP with `hostname -I`). Tap "Alarm sound" once so the browser allows the siren.
-
-Autostart: no systemd service file is included yet.
+Notes: the setup script creates the virtual environment with `--system-site-packages` so `python3-picamera2` works. No autostart service is included yet.
 
 ## Configuration (`.env`)
 
@@ -122,6 +189,36 @@ ipet-care/
 
 None are stored in the repository. `yolo11n.pt` (YOLO) and the MobileNetV3-Small weights are downloaded automatically on the first run. Uploaded pet photos, clips and the database are created in `data/` on the device and are ignored by Git.
 
+## Team roles and contributions
+
+| Member | Student ID | Role | Main contributions |
+|---|---|---|---|
+| Huynh Dang Minh Han 黃鄧明欣 | 115481602 | ROLE | CONTRIBUTIONS |
+| Le Thi Thuy Duong 黎氏垂楊 | 115481603 | ROLE | CONTRIBUTIONS |
+| Nguyen Hoang Linh 阮皇伶 | 115481605 | ROLE | CONTRIBUTIONS |
+| Arjun 安亞駿 | 115481601 | ROLE | CONTRIBUTIONS |
+| Melissa 孫翊馨 | 113401504 | ROLE | CONTRIBUTIONS |
+
+Examples of roles: user research and design thinking, hardware setup, YOLO and Re-ID, zone and alarm logic, Gemini highlights, web app, testing and demo, presentation.
+
+## Reflection
+
+**Problems we met and how we solved them**
+
+| Problem | How we solved it |
+|---|---|
+| `picamera2` cannot be installed with pip inside a normal virtual environment | Install `python3-picamera2` with apt and create the venv with `--system-site-packages` |
+| Some packages broke with NumPy 2 on the Pi | Pin `numpy<2.0` in `requirements.txt` |
+| Real thresholds (3 litter visits in 8 h, still for 5 min) are too slow to show in class | Add `DEMO_MODE` with short thresholds (3 visits in 2 min, still for 10 s) |
+| Phone browsers block sound until the user taps the page | Add an "Alarm sound" button that the owner taps once |
+| Two cats that look alike get mixed up | Combine MobileNetV3 features with colour histograms and tune `REID_THRESHOLD` |
+| Shell scripts failed on the Pi after editing on Windows | Add `.gitattributes` to keep LF line endings |
+| No Pi camera available when testing on laptops | Add `VIDEO_SOURCE=video` to use an MP4 file instead |
+
+**What we learned**
+
+- WRITE_HERE: e.g. how to run AI models fast enough on an edge device, how to design for a real user problem, how to work as a team with GitHub.
+
 ## Known limitations
 
 - The live camera, Re-ID and alarms need the Pi (or a video file); the GitHub Pages demo is simulated.
@@ -132,4 +229,4 @@ None are stored in the repository. `yolo11n.pt` (YOLO) and the MobileNetV3-Small
 
 ## Credits and licence
 
-Course project for AIoT product development. Author: <add your name>. Uses Ultralytics YOLO, PyTorch/torchvision, OpenCV, FastAPI and Google Gemini. No licence file has been added yet.
+Course project for AIoT product development. Authors: Group 5 (see Course information). Uses Ultralytics YOLO, PyTorch/torchvision, OpenCV, FastAPI and Google Gemini. No licence file has been added yet.
